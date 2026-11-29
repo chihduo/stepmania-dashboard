@@ -5,39 +5,39 @@
 		<IsMachine>0</IsMachine>
 		<Guid>f0a14e0195e0260b</Guid>
 		<TotalSessions>1191</TotalSessions>
-		<TotalSessionSeconds>5570461</TotalSessionSeconds>
-		<TotalGameplaySeconds>849212</TotalGameplaySeconds>
-		<TotalCaloriesBurned>137704.281250</TotalCaloriesBurned>
-		<LastPlayedDate>2026-11-28</LastPlayedDate>
-		<TotalDancePoints>5026650</TotalDancePoints>
-		<TotalTapsAndHolds>1986800</TotalTapsAndHolds>
-		<TotalJumps>152074</TotalJumps>
-		<TotalHolds>165169</TotalHolds>
-		<TotalRolls>1329</TotalRolls>
-		<TotalMines>3730</TotalMines>
+		<TotalSessionSeconds>5573346</TotalSessionSeconds>
+		<TotalGameplaySeconds>851365</TotalGameplaySeconds>
+		<TotalCaloriesBurned>138018.421875</TotalCaloriesBurned>
+		<LastPlayedDate>2026-11-29</LastPlayedDate>
+		<TotalDancePoints>5041053</TotalDancePoints>
+		<TotalTapsAndHolds>1992002</TotalTapsAndHolds>
+		<TotalJumps>152437</TotalJumps>
+		<TotalHolds>165789</TotalHolds>
+		<TotalRolls>1333</TotalRolls>
+		<TotalMines>3739</TotalMines>
 		<TotalHands>66</TotalHands>
 		<TotalLifts>0</TotalLifts>
 		<NumSongsPlayedByStyle>
-			<Style Game='dance' Style='single'>7376</Style>
+			<Style Game='dance' Style='single'>7393</Style>
 			<Style Game='dance' Style='solo'>1</Style>
 			<Style Game='dance' Style='threepanel'>1</Style>
 			<Style Game='pump' Style='single'>1</Style>
 		</NumSongsPlayedByStyle>
 		<NumSongsPlayedByDifficulty>
 			<Easy>44</Easy>
-			<Medium>4509</Medium>
-			<Hard>2746</Hard>
+			<Medium>4522</Medium>
+			<Hard>2750</Hard>
 			<Challenge>68</Challenge>
 			<Edit>12</Edit>
 		</NumSongsPlayedByDifficulty>
-		<NumTotalSongsPlayed>7379</NumTotalSongsPlayed>
+		<NumTotalSongsPlayed>7396</NumTotalSongsPlayed>
 		<NumStagesPassedByGrade>
 			<Tier03>981</Tier03>
-			<Tier04>3058</Tier04>
-			<Tier05>1108</Tier05>
-			<Tier06>297</Tier06>
-			<Tier07>222</Tier07>
-			<Tier08>108</Tier08>
+			<Tier04>3062</Tier04>
+			<Tier05>1112</Tier05>
+			<Tier06>301</Tier06>
+			<Tier07>226</Tier07>
+			<Tier08>109</Tier08>
 			<Tier09>67</Tier09>
 			<Tier10>39</Tier10>
 			<Tier11>22</Tier11>
@@ -6770,8 +6770,8 @@
 		<Song Dir='Songs/Anime Extravaganza/Brave Shine/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>4</NumTimesPlayed>
-					<LastPlayed>2026-11-19</LastPlayed>
+					<NumTimesPlayed>5</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>92684335</Score>
@@ -6859,8 +6859,8 @@
 		<Song Dir='Songs/Anime Extravaganza/Click/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>3</NumTimesPlayed>
-					<LastPlayed>2026-11-19</LastPlayed>
+					<NumTimesPlayed>4</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>95542492</Score>
@@ -6880,6 +6880,33 @@
 							<W3>13</W3>
 							<W2>51</W2>
 							<W1>156</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>28</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>93782229</Score>
+						<PercentDP>0.846700</PercentDP>
+						<SurviveSeconds>94.484383</SurviveSeconds>
+						<MaxCombo>211</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:36:57</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>1</W5>
+							<W4>0</W4>
+							<W3>18</W3>
+							<W2>75</W2>
+							<W1>126</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -6915,41 +6942,14 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
-					<HighScore>
-						<Grade>Tier06</Grade>
-						<Score>89995462</Score>
-						<PercentDP>0.794300</PercentDP>
-						<SurviveSeconds>94.462418</SurviveSeconds>
-						<MaxCombo>115</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-11-19 21:54:00</DateTime>
-						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>0</Miss>
-							<W5>0</W5>
-							<W4>2</W4>
-							<W3>33</W3>
-							<W2>81</W2>
-							<W1>104</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>28</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
 				</HighScoreList>
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Anime Extravaganza/Connect/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>4</NumTimesPlayed>
-					<LastPlayed>2026-11-19</LastPlayed>
+					<NumTimesPlayed>5</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>94022376</Score>
@@ -7005,24 +7005,24 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier04</Grade>
-						<Score>86312026</Score>
-						<PercentDP>0.789000</PercentDP>
-						<SurviveSeconds>95.455391</SurviveSeconds>
-						<MaxCombo>81</MaxCombo>
+						<Grade>Tier06</Grade>
+						<Score>90609502</Score>
+						<PercentDP>0.829400</PercentDP>
+						<SurviveSeconds>96.431221</SurviveSeconds>
+						<MaxCombo>177</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-01-31 11:48:06</DateTime>
-						<PlayerGuid/>
+						<DateTime>2026-11-29 19:35:07</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
 							<Miss>0</Miss>
-							<W5>2</W5>
-							<W4>5</W4>
-							<W3>39</W3>
-							<W2>63</W2>
-							<W1>133</W1>
+							<W5>1</W5>
+							<W4>1</W4>
+							<W3>36</W3>
+							<W2>53</W2>
+							<W1>151</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -114834,8 +114834,8 @@
 		<Song Dir='Songs/Mintmania/kinjiaso/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2022-05-28</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>90389073</Score>
@@ -136586,8 +136586,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Bad Apple!! v2/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-05</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>187888994</Score>
@@ -136681,8 +136681,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Bad Apple!!/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-08-22</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>94416893</Score>
@@ -136702,6 +136702,33 @@
 							<W3>11</W3>
 							<W2>53</W2>
 							<W1>180</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>5</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier07</Grade>
+						<Score>90600482</Score>
+						<PercentDP>0.842600</PercentDP>
+						<SurviveSeconds>125.571625</SurviveSeconds>
+						<MaxCombo>224</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:40:08</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>1</W5>
+							<W4>1</W4>
+							<W3>24</W3>
+							<W2>61</W2>
+							<W1>157</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -136792,8 +136819,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/City of Solitude/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-14</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>93349107</Score>
@@ -136840,6 +136867,33 @@
 							<W3>31</W3>
 							<W2>81</W2>
 							<W1>192</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>9</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>91619933</Score>
+						<PercentDP>0.810400</PercentDP>
+						<SurviveSeconds>118.523079</SurviveSeconds>
+						<MaxCombo>264</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:42:32</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>5</W4>
+							<W3>37</W3>
+							<W2>93</W2>
+							<W1>176</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -136955,8 +137009,35 @@
 		<Song Dir='Songs/Touhou Pad Pack/Day of Separation/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2022-05-03</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>92988542</Score>
+						<PercentDP>0.847500</PercentDP>
+						<SurviveSeconds>110.613953</SurviveSeconds>
+						<MaxCombo>300</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:44:38</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>19</W3>
+							<W2>69</W2>
+							<W1>144</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>2</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>89878518</Score>
@@ -136996,8 +137077,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Doll Judgement/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>8</NumTimesPlayed>
-					<LastPlayed>2026-11-19</LastPlayed>
+					<NumTimesPlayed>9</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>93867327</Score>
@@ -137053,29 +137134,29 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier07</Grade>
-						<Score>86514066</Score>
-						<PercentDP>0.790900</PercentDP>
-						<SurviveSeconds>133.227158</SurviveSeconds>
-						<MaxCombo>121</MaxCombo>
+						<Grade>Tier06</Grade>
+						<Score>87467822</Score>
+						<PercentDP>0.811900</PercentDP>
+						<SurviveSeconds>133.162109</SurviveSeconds>
+						<MaxCombo>169</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-09-03 20:02:49</DateTime>
+						<DateTime>2026-11-29 19:47:07</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>0</Miss>
-							<W5>3</W5>
-							<W4>8</W4>
-							<W3>60</W3>
-							<W2>96</W2>
-							<W1>163</W1>
+							<Miss>1</Miss>
+							<W5>2</W5>
+							<W4>5</W4>
+							<W3>41</W3>
+							<W2>115</W2>
+							<W1>166</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>67</Held>
+							<LetGo>1</LetGo>
+							<Held>66</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -137279,8 +137360,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Floating Darkness/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>3</NumTimesPlayed>
-					<LastPlayed>2022-07-28</LastPlayed>
+					<NumTimesPlayed>4</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>176588776</Score>
@@ -137300,6 +137381,33 @@
 							<W3>85</W3>
 							<W2>177</W2>
 							<W1>322</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>80</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier07</Grade>
+						<Score>176189702</Score>
+						<PercentDP>0.794900</PercentDP>
+						<SurviveSeconds>225.062469</SurviveSeconds>
+						<MaxCombo>148</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:51:37</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>0</W5>
+							<W4>17</W4>
+							<W3>92</W3>
+							<W2>179</W2>
+							<W1>309</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -137335,33 +137443,6 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
-					<HighScore>
-						<Grade>Tier04</Grade>
-						<Score>166635206</Score>
-						<PercentDP>0.745300</PercentDP>
-						<SurviveSeconds>224.194656</SurviveSeconds>
-						<MaxCombo>226</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2022-07-28 22:33:35</DateTime>
-						<PlayerGuid/>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>3</Miss>
-							<W5>2</W5>
-							<W4>5</W4>
-							<W3>139</W3>
-							<W2>210</W2>
-							<W1>239</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>80</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
 				</HighScoreList>
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
@@ -137374,8 +137455,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Freezing On Me/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-08-22</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>93572357</Score>
@@ -137400,6 +137481,33 @@
 						<HoldNoteScores>
 							<LetGo>0</LetGo>
 							<Held>12</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>93304156</Score>
+						<PercentDP>0.851200</PercentDP>
+						<SurviveSeconds>117.950287</SurviveSeconds>
+						<MaxCombo>143</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 19:54:37</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>2</W4>
+							<W3>19</W3>
+							<W2>66</W2>
+							<W1>161</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>2</LetGo>
+							<Held>10</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -137598,11 +137706,46 @@
 				</HighScoreList>
 			</Steps>
 		</Song>
+		<Song Dir='Songs/Touhou Pad Pack/Imperishable 2006 (2016 Refine)/'>
+			<Steps Difficulty='Medium' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
+					<HighScore>
+						<Grade>Tier07</Grade>
+						<Score>88561151</Score>
+						<PercentDP>0.795400</PercentDP>
+						<SurviveSeconds>137.749725</SurviveSeconds>
+						<MaxCombo>126</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:01:11</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>2</Miss>
+							<W5>2</W5>
+							<W4>6</W4>
+							<W3>63</W3>
+							<W2>122</W2>
+							<W1>233</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>29</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
 		<Song Dir='Songs/Touhou Pad Pack/Interdimensional Voyage of a Ghostly Passenger Ship/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2022-07-28</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>92684133</Score>
@@ -137630,14 +137773,68 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>91227339</Score>
+						<PercentDP>0.856100</PercentDP>
+						<SurviveSeconds>147.892548</SurviveSeconds>
+						<MaxCombo>128</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:03:56</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>5</W4>
+							<W3>29</W3>
+							<W2>75</W2>
+							<W1>189</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>51</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 				</HighScoreList>
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Touhou Pad Pack/JULIANA&apos;S SHANGHAI [CondorTalon]/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-11-19</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>92819522</Score>
+						<PercentDP>0.834300</PercentDP>
+						<SurviveSeconds>134.860321</SurviveSeconds>
+						<MaxCombo>260</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:06:29</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>1</W4>
+							<W3>26</W3>
+							<W2>108</W2>
+							<W1>178</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>15</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier07</Grade>
 						<Score>90252426</Score>
@@ -137671,8 +137868,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Love-Coloured Master Spark/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>3</NumTimesPlayed>
-					<LastPlayed>2026-09-03</LastPlayed>
+					<NumTimesPlayed>4</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>93158767</Score>
@@ -137724,6 +137921,33 @@
 						<HoldNoteScores>
 							<LetGo>0</LetGo>
 							<Held>64</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>91251471</Score>
+						<PercentDP>0.827900</PercentDP>
+						<SurviveSeconds>123.746796</SurviveSeconds>
+						<MaxCombo>223</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:08:50</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>1</W5>
+							<W4>0</W4>
+							<W3>45</W3>
+							<W2>111</W2>
+							<W1>180</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>63</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -138175,8 +138399,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Native Faith v2/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-09-05</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>93115554</Score>
@@ -138196,6 +138420,33 @@
 							<W3>25</W3>
 							<W2>79</W2>
 							<W1>240</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>56</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>90123339</Score>
+						<PercentDP>0.815200</PercentDP>
+						<SurviveSeconds>132.629150</SurviveSeconds>
+						<MaxCombo>309</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:11:36</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>2</W4>
+							<W3>43</W3>
+							<W2>127</W2>
+							<W1>176</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -138334,8 +138585,35 @@
 		<Song Dir='Songs/Touhou Pad Pack/P4U/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-05</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>94160525</Score>
+						<PercentDP>0.856900</PercentDP>
+						<SurviveSeconds>102.554794</SurviveSeconds>
+						<MaxCombo>234</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:14:13</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>13</W3>
+							<W2>74</W2>
+							<W1>146</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>0</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>93707014</Score>
@@ -138489,8 +138767,8 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>3</NumTimesPlayed>
-					<LastPlayed>2026-09-14</LastPlayed>
+					<NumTimesPlayed>4</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier07</Grade>
 						<Score>90505926</Score>
@@ -138613,8 +138891,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/Reach for the Moon, Immortal Smoke/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-09-03</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>188191001</Score>
@@ -138751,8 +139029,8 @@
 		<Song Dir='Songs/Touhou Pad Pack/The Mound Where the Flowers Reflect/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-09-14</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-11-29</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>90418911</Score>
@@ -138777,6 +139055,33 @@
 						<HoldNoteScores>
 							<LetGo>1</LetGo>
 							<Held>44</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>89439481</Score>
+						<PercentDP>0.812900</PercentDP>
+						<SurviveSeconds>115.552353</SurviveSeconds>
+						<MaxCombo>224</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-11-29 20:18:32</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>36</W3>
+							<W2>70</W2>
+							<W1>102</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>45</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -160618,5 +160923,6 @@
 		<CaloriesBurned Date='2026-11-26'>254.650925</CaloriesBurned>
 		<CaloriesBurned Date='2026-11-27'>507.861450</CaloriesBurned>
 		<CaloriesBurned Date='2026-11-28'>264.946472</CaloriesBurned>
+		<CaloriesBurned Date='2026-11-29'>314.143829</CaloriesBurned>
 	</CalorieData>
 </Stats>
