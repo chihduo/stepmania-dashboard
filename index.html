@@ -194,7 +194,6 @@
   .chart-history{margin-bottom:18px}
   .chart-history h3{margin:0 0 5px;font-size:16px}
   .chart-history p{margin:5px 0 0;color:var(--muted);font-size:13.5px}
-  .chart-history .history-gap{color:var(--warn)}
   .modal .empty{color:var(--muted);font-size:13.5px;padding:20px;text-align:center}
   .modal .panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .modal .panel{background:var(--panel);border:1px solid var(--line);
@@ -1141,13 +1140,10 @@ function renderSongModal(song, chartIdx){
 function renderChartPanels(host, chart){
   if(!chart){ host.innerHTML = '<div class="empty">No chart selected.</div>'; return; }
   const scores = chart.scores || [];
-  const missing = Math.max(0, chart.plays - scores.length);
   const history = `<div class="chart-history">
     <h3>${esc(chart.diff)}${chart.stepstype ? ' · '+esc(chart.stepstype.replace(/-/g,' ')) : ''}</h3>
     <p>${fmt(chart.plays)} lifetime play${chart.plays===1?'':'s'} ·
        ${fmt(scores.length)} detailed record${scores.length===1?'':'s'} available</p>
-    ${missing ? `<p class="history-gap">${fmt(missing)} play${missing===1?' has':'s have'} no detailed record in the imported data.
-       Charts and judgments use the available records.</p>` : ''}
   </div>`;
   if(!scores.length){
     host.innerHTML = history + '<div class="empty">No detailed scores to display.</div>' +
