@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Beatvolt PIU/Scientist [Full Song]/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>178425930</Score>
+				<PercentDP>0.851100</PercentDP>
+				<SurviveSeconds>198.804108</SurviveSeconds>
+				<MaxCombo>245</MaxCombo>
+				<Modifiers>Overhead</Modifiers>
+				<DateTime>2026-12-11 21:13:50</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>4</Miss>
+					<W5>3</W5>
+					<W4>1</W4>
+					<W3>42</W3>
+					<W2>132</W2>
+					<W1>316</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>2</LetGo>
+					<Held>51</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>0470dbe5-abc8-4636-a9e7-05d6540b4e32</StageGuid>
+				<Guid>0358d799-2bee-4e9e-a4c9-c186cd8234ea</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -5,40 +5,40 @@
 		<IsMachine>0</IsMachine>
 		<Guid>f0a14e0195e0260b</Guid>
 		<TotalSessions>1191</TotalSessions>
-		<TotalSessionSeconds>5585136</TotalSessionSeconds>
-		<TotalGameplaySeconds>859369</TotalGameplaySeconds>
-		<TotalCaloriesBurned>139267.015625</TotalCaloriesBurned>
-		<LastPlayedDate>2026-12-09</LastPlayedDate>
-		<TotalDancePoints>5091390</TotalDancePoints>
-		<TotalTapsAndHolds>2010648</TotalTapsAndHolds>
-		<TotalJumps>154079</TotalJumps>
-		<TotalHolds>167504</TotalHolds>
+		<TotalSessionSeconds>5590983</TotalSessionSeconds>
+		<TotalGameplaySeconds>863815</TotalGameplaySeconds>
+		<TotalCaloriesBurned>139952.421875</TotalCaloriesBurned>
+		<LastPlayedDate>2026-12-11</LastPlayedDate>
+		<TotalDancePoints>5122421</TotalDancePoints>
+		<TotalTapsAndHolds>2021063</TotalTapsAndHolds>
+		<TotalJumps>155280</TotalJumps>
+		<TotalHolds>169262</TotalHolds>
 		<TotalRolls>1376</TotalRolls>
-		<TotalMines>3781</TotalMines>
+		<TotalMines>4186</TotalMines>
 		<TotalHands>66</TotalHands>
 		<TotalLifts>0</TotalLifts>
 		<NumSongsPlayedByStyle>
-			<Style Game='dance' Style='single'>7456</Style>
+			<Style Game='dance' Style='single'>7487</Style>
 			<Style Game='dance' Style='solo'>1</Style>
 			<Style Game='dance' Style='threepanel'>1</Style>
 			<Style Game='pump' Style='single'>1</Style>
 		</NumSongsPlayedByStyle>
 		<NumSongsPlayedByDifficulty>
 			<Easy>44</Easy>
-			<Medium>4557</Medium>
-			<Hard>2776</Hard>
+			<Medium>4574</Medium>
+			<Hard>2784</Hard>
 			<Challenge>68</Challenge>
-			<Edit>14</Edit>
+			<Edit>20</Edit>
 		</NumSongsPlayedByDifficulty>
-		<NumTotalSongsPlayed>7459</NumTotalSongsPlayed>
+		<NumTotalSongsPlayed>7490</NumTotalSongsPlayed>
 		<NumStagesPassedByGrade>
-			<Tier03>984</Tier03>
-			<Tier04>3070</Tier04>
-			<Tier05>1117</Tier05>
-			<Tier06>318</Tier06>
-			<Tier07>239</Tier07>
-			<Tier08>115</Tier08>
-			<Tier09>73</Tier09>
+			<Tier03>986</Tier03>
+			<Tier04>3078</Tier04>
+			<Tier05>1125</Tier05>
+			<Tier06>323</Tier06>
+			<Tier07>242</Tier07>
+			<Tier08>117</Tier08>
+			<Tier09>76</Tier09>
 			<Tier10>42</Tier10>
 			<Tier11>23</Tier11>
 			<Tier12>6</Tier12>
@@ -12570,8 +12570,8 @@
 		<Song Dir='Songs/Beatvolt PIU/LA DI DA/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>5</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>6</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>89027802</Score>
@@ -12657,6 +12657,39 @@
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Beatvolt PIU/LALISA/'>
+			<Steps Difficulty='Medium' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>92464550</Score>
+						<PercentDP>0.842400</PercentDP>
+						<SurviveSeconds>136.536957</SurviveSeconds>
+						<MaxCombo>205</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:34:07</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>1</W5>
+							<W4>1</W4>
+							<W3>22</W3>
+							<W2>97</W2>
+							<W1>182</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>8</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
 					<NumTimesPlayed>2</NumTimesPlayed>
@@ -12721,8 +12754,35 @@
 		<Song Dir='Songs/Beatvolt PIU/LOCO/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-09-16</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>91599405</Score>
+						<PercentDP>0.815900</PercentDP>
+						<SurviveSeconds>139.438354</SurviveSeconds>
+						<MaxCombo>308</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:36:49</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>41</W3>
+							<W2>95</W2>
+							<W1>154</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>35</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier07</Grade>
 						<Score>91268653</Score>
@@ -12791,8 +12851,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Love Me More/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>10</NumTimesPlayed>
-					<LastPlayed>2026-12-01</LastPlayed>
+					<NumTimesPlayed>11</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>94539829</Score>
@@ -12812,6 +12872,33 @@
 							<W3>19</W3>
 							<W2>74</W2>
 							<W1>203</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>51</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>93870815</Score>
+						<PercentDP>0.892000</PercentDP>
+						<SurviveSeconds>135.332748</SurviveSeconds>
+						<MaxCombo>234</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:39:23</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>3</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>15</W3>
+							<W2>74</W2>
+							<W1>206</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -12845,33 +12932,6 @@
 							<LetGo>2</LetGo>
 							<Held>49</Held>
 							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
-					<HighScore>
-						<Grade>Tier03</Grade>
-						<Score>90945056</Score>
-						<PercentDP>0.847100</PercentDP>
-						<SurviveSeconds>134.330811</SurviveSeconds>
-						<MaxCombo>187</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-06-23 21:47:30</DateTime>
-						<PlayerGuid/>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>2</Miss>
-							<W5>0</W5>
-							<W4>0</W4>
-							<W3>23</W3>
-							<W2>99</W2>
-							<W1>174</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>2</LetGo>
-							<Held>48</Held>
-							<MissedHold>1</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
 				</HighScoreList>
@@ -12913,8 +12973,35 @@
 		<Song Dir='Songs/Beatvolt PIU/MANIAC/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>10</NumTimesPlayed>
-					<LastPlayed>2026-10-26</LastPlayed>
+					<NumTimesPlayed>11</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier03</Grade>
+						<Score>95142329</Score>
+						<PercentDP>0.896700</PercentDP>
+						<SurviveSeconds>133.090378</SurviveSeconds>
+						<MaxCombo>292</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:43:01</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>10</W3>
+							<W2>68</W2>
+							<W1>181</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>25</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>93769708</Score>
@@ -12961,33 +13048,6 @@
 							<W3>21</W3>
 							<W2>78</W2>
 							<W1>160</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>25</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
-					<HighScore>
-						<Grade>Tier03</Grade>
-						<Score>93030639</Score>
-						<PercentDP>0.861500</PercentDP>
-						<SurviveSeconds>132.248795</SurviveSeconds>
-						<MaxCombo>292</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-06-23 16:56:25</DateTime>
-						<PlayerGuid/>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>0</Miss>
-							<W5>0</W5>
-							<W4>0</W4>
-							<W3>21</W3>
-							<W2>76</W2>
-							<W1>162</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -13122,8 +13182,35 @@
 		<Song Dir='Songs/Beatvolt PIU/MORE &amp; MORE/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-10</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier03</Grade>
+						<Score>96074741</Score>
+						<PercentDP>0.910400</PercentDP>
+						<SurviveSeconds>134.025726</SurviveSeconds>
+						<MaxCombo>214</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:47:54</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>1</W4>
+							<W3>6</W3>
+							<W2>57</W2>
+							<W1>169</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>35</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>94277590</Score>
@@ -13223,6 +13310,39 @@
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Beatvolt PIU/Mmchk/'>
+			<Steps Difficulty='Medium' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>96246449</Score>
+						<PercentDP>0.917400</PercentDP>
+						<SurviveSeconds>119.860046</SurviveSeconds>
+						<MaxCombo>107</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:45:24</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>0</W4>
+							<W3>5</W3>
+							<W2>36</W2>
+							<W1>160</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>7</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
 					<NumTimesPlayed>2</NumTimesPlayed>
@@ -13349,8 +13469,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Nobody -FULL SONG-/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>188622932</Score>
@@ -13378,14 +13498,68 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>185549339</Score>
+						<PercentDP>0.871100</PercentDP>
+						<SurviveSeconds>168.611328</SurviveSeconds>
+						<MaxCombo>364</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:51:07</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>16</W3>
+							<W2>89</W2>
+							<W1>190</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>18</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 				</HighScoreList>
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Beatvolt PIU/Off The Record v2/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>5</NumTimesPlayed>
-					<LastPlayed>2026-09-16</LastPlayed>
+					<NumTimesPlayed>6</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>91375026</Score>
+						<PercentDP>0.830600</PercentDP>
+						<SurviveSeconds>131.021164</SurviveSeconds>
+						<MaxCombo>169</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:53:40</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>1</W4>
+							<W3>34</W3>
+							<W2>88</W2>
+							<W1>145</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>45</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>90934046</Score>
@@ -13440,33 +13614,6 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
-					<HighScore>
-						<Grade>Tier05</Grade>
-						<Score>89736680</Score>
-						<PercentDP>0.823200</PercentDP>
-						<SurviveSeconds>131.042389</SurviveSeconds>
-						<MaxCombo>290</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-09-16 20:26:36</DateTime>
-						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>0</Miss>
-							<W5>0</W5>
-							<W4>2</W4>
-							<W3>38</W3>
-							<W2>84</W2>
-							<W1>144</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>45</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
 				</HighScoreList>
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
@@ -13506,8 +13653,8 @@
 		<Song Dir='Songs/Beatvolt PIU/PSYCHO/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>3</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>4</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>93611229</Score>
@@ -13527,6 +13674,33 @@
 							<W3>15</W3>
 							<W2>82</W2>
 							<W1>210</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>28</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>93513606</Score>
+						<PercentDP>0.893100</PercentDP>
+						<SurviveSeconds>141.306763</SurviveSeconds>
+						<MaxCombo>185</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:02:17</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>1</W4>
+							<W3>16</W3>
+							<W2>67</W2>
+							<W1>223</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -13562,41 +13736,14 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
-					<HighScore>
-						<Grade>Tier04</Grade>
-						<Score>93089222</Score>
-						<PercentDP>0.870400</PercentDP>
-						<SurviveSeconds>141.337158</SurviveSeconds>
-						<MaxCombo>183</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-08-06 21:45:54</DateTime>
-						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>1</Miss>
-							<W5>0</W5>
-							<W4>1</W4>
-							<W3>15</W3>
-							<W2>95</W2>
-							<W1>197</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>0</LetGo>
-							<Held>28</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
 				</HighScoreList>
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Beatvolt PIU/Pandora/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-10</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>85498811</Score>
@@ -13616,6 +13763,33 @@
 							<W3>73</W3>
 							<W2>92</W2>
 							<W1>171</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>44</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier08</Grade>
+						<Score>84696141</Score>
+						<PercentDP>0.790100</PercentDP>
+						<SurviveSeconds>136.438034</SurviveSeconds>
+						<MaxCombo>111</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 20:56:19</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>3</Miss>
+							<W5>5</W5>
+							<W4>2</W4>
+							<W3>61</W3>
+							<W2>96</W2>
+							<W1>183</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -13663,8 +13837,8 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>5</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>6</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>92171644</Score>
@@ -13720,24 +13894,24 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier10</Grade>
-						<Score>82357204</Score>
-						<PercentDP>0.691500</PercentDP>
-						<SurviveSeconds>135.157089</SurviveSeconds>
-						<MaxCombo>179</MaxCombo>
+						<Grade>Tier07</Grade>
+						<Score>88213401</Score>
+						<PercentDP>0.788500</PercentDP>
+						<SurviveSeconds>135.138596</SurviveSeconds>
+						<MaxCombo>164</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-11-12 20:59:53</DateTime>
+						<DateTime>2026-12-11 20:59:35</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>2</Miss>
-							<W5>2</W5>
-							<W4>6</W4>
-							<W3>110</W3>
-							<W2>122</W2>
-							<W1>144</W1>
+							<Miss>0</Miss>
+							<W5>1</W5>
+							<W4>3</W4>
+							<W3>63</W3>
+							<W2>117</W2>
+							<W1>202</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -13887,6 +14061,41 @@
 				</HighScoreList>
 			</Steps>
 		</Song>
+		<Song Dir='Songs/Beatvolt PIU/Queendom/'>
+			<Steps Difficulty='Hard' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>89514576</Score>
+						<PercentDP>0.828100</PercentDP>
+						<SurviveSeconds>126.996941</SurviveSeconds>
+						<MaxCombo>187</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:04:49</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>1</W4>
+							<W3>36</W3>
+							<W2>100</W2>
+							<W1>188</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>29</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
 		<Song Dir='Songs/Beatvolt PIU/REBEL HEART/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
@@ -14020,8 +14229,35 @@
 		<Song Dir='Songs/Beatvolt PIU/Roller Coaster/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-08-12</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>92990313</Score>
+						<PercentDP>0.852800</PercentDP>
+						<SurviveSeconds>134.889587</SurviveSeconds>
+						<MaxCombo>261</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:07:29</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>24</W3>
+							<W2>104</W2>
+							<W1>186</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>36</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier06</Grade>
 						<Score>89114708</Score>
@@ -14206,8 +14442,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Rum Pum Pum/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>20</NumTimesPlayed>
-					<LastPlayed>2026-10-26</LastPlayed>
+					<NumTimesPlayed>21</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier06</Grade>
 						<Score>88346593</Score>
@@ -14491,8 +14727,35 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-08-12</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>92261076</Score>
+						<PercentDP>0.852300</PercentDP>
+						<SurviveSeconds>137.695190</SurviveSeconds>
+						<MaxCombo>226</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:25:42</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>2</Miss>
+							<W5>1</W5>
+							<W4>0</W4>
+							<W3>29</W3>
+							<W2>123</W2>
+							<W1>224</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>50</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier06</Grade>
 						<Score>90482571</Score>
@@ -14526,8 +14789,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Scientist [Full Song]/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>4</NumTimesPlayed>
-					<LastPlayed>2026-09-16</LastPlayed>
+					<NumTimesPlayed>5</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>181465053</Score>
@@ -14584,28 +14847,28 @@
 					</HighScore>
 					<HighScore>
 						<Grade>Tier07</Grade>
-						<Score>177231122</Score>
-						<PercentDP>0.793100</PercentDP>
-						<SurviveSeconds>198.855133</SurviveSeconds>
-						<MaxCombo>237</MaxCombo>
+						<Score>178425930</Score>
+						<PercentDP>0.851100</PercentDP>
+						<SurviveSeconds>198.804108</SurviveSeconds>
+						<MaxCombo>245</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-09-16 20:37:18</DateTime>
+						<DateTime>2026-12-11 21:13:50</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>1</Miss>
-							<W5>1</W5>
-							<W4>5</W4>
-							<W3>72</W3>
-							<W2>168</W2>
-							<W1>251</W1>
+							<Miss>4</Miss>
+							<W5>3</W5>
+							<W4>1</W4>
+							<W3>42</W3>
+							<W2>132</W2>
+							<W1>316</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
-							<LetGo>3</LetGo>
-							<Held>50</Held>
+							<LetGo>2</LetGo>
+							<Held>51</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -14621,8 +14884,35 @@
 		<Song Dir='Songs/Beatvolt PIU/Set Me Free/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-06-23</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>95502442</Score>
+						<PercentDP>0.892200</PercentDP>
+						<SurviveSeconds>125.541084</SurviveSeconds>
+						<MaxCombo>270</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:16:15</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>7</W3>
+							<W2>58</W2>
+							<W1>143</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>23</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>90520935</Score>
@@ -14830,8 +15120,8 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>17</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>18</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>94280185</Score>
@@ -14887,24 +15177,24 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier05</Grade>
-						<Score>93787444</Score>
-						<PercentDP>0.838900</PercentDP>
-						<SurviveSeconds>146.912735</SurviveSeconds>
-						<MaxCombo>180</MaxCombo>
+						<Grade>Tier06</Grade>
+						<Score>93840312</Score>
+						<PercentDP>0.855600</PercentDP>
+						<SurviveSeconds>146.868378</SurviveSeconds>
+						<MaxCombo>125</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-08-12 21:20:01</DateTime>
+						<DateTime>2026-12-11 21:19:04</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>1</Miss>
+							<Miss>2</Miss>
 							<W5>1</W5>
-							<W4>8</W4>
-							<W3>29</W3>
-							<W2>114</W2>
-							<W1>213</W1>
+							<W4>1</W4>
+							<W3>37</W3>
+							<W2>95</W2>
+							<W1>230</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -14935,8 +15225,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Slay/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>6</NumTimesPlayed>
-					<LastPlayed>2026-09-10</LastPlayed>
+					<NumTimesPlayed>7</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier06</Grade>
 						<Score>92435847</Score>
@@ -14983,6 +15273,33 @@
 							<W3>42</W3>
 							<W2>87</W2>
 							<W1>172</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>25</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier07</Grade>
+						<Score>87406737</Score>
+						<PercentDP>0.802600</PercentDP>
+						<SurviveSeconds>135.634842</SurviveSeconds>
+						<MaxCombo>150</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:23:00</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>3</W5>
+							<W4>3</W4>
+							<W3>38</W3>
+							<W2>99</W2>
+							<W1>162</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -15135,8 +15452,8 @@
 		<Song Dir='Songs/Beatvolt PIU/Talk that Talk/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>4</NumTimesPlayed>
-					<LastPlayed>2026-11-12</LastPlayed>
+					<NumTimesPlayed>5</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>93258669</Score>
@@ -15192,24 +15509,24 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier05</Grade>
-						<Score>91207873</Score>
-						<PercentDP>0.835100</PercentDP>
-						<SurviveSeconds>134.711746</SurviveSeconds>
-						<MaxCombo>260</MaxCombo>
+						<Grade>Tier04</Grade>
+						<Score>91569019</Score>
+						<PercentDP>0.853200</PercentDP>
+						<SurviveSeconds>134.666672</SurviveSeconds>
+						<MaxCombo>229</MaxCombo>
 						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-08-12 21:29:39</DateTime>
+						<DateTime>2026-12-11 21:28:20</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>1</Miss>
+							<Miss>0</Miss>
 							<W5>0</W5>
-							<W4>0</W4>
-							<W3>30</W3>
-							<W2>119</W2>
-							<W1>181</W1>
+							<W4>1</W4>
+							<W3>31</W3>
+							<W2>97</W2>
+							<W1>202</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -15519,8 +15836,35 @@
 		<Song Dir='Songs/Beatvolt PIU/Whiplash/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-09-17</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>95244378</Score>
+						<PercentDP>0.894300</PercentDP>
+						<SurviveSeconds>108.967445</SurviveSeconds>
+						<MaxCombo>214</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:30:41</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>0</W4>
+							<W3>11</W3>
+							<W2>63</W2>
+							<W1>180</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>31</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>91906688</Score>
@@ -15651,8 +15995,8 @@
 		<Song Dir='Songs/Beatvolt PIU/jellyous/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>5</NumTimesPlayed>
-					<LastPlayed>2026-08-05</LastPlayed>
+					<NumTimesPlayed>6</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>95583162</Score>
@@ -125752,6 +126096,39 @@
 					<LastPlayed>2025-08-05</LastPlayed>
 				</HighScoreList>
 			</Steps>
+			<Steps Description='Pad 1.00x [d406db459204] Hard' Difficulty='Edit' Hash='2658671613' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>93779981</Score>
+						<PercentDP>0.869300</PercentDP>
+						<SurviveSeconds>123.345161</SurviveSeconds>
+						<MaxCombo>70</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 22:03:03</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>7</W5>
+							<W4>1</W4>
+							<W3>25</W3>
+							<W2>77</W2>
+							<W1>195</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>87</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
 		</Song>
 		<Song Dir='Songs/Rajeious Epic Pack/Me!/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
@@ -126200,8 +126577,35 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>7</NumTimesPlayed>
-					<LastPlayed>2025-08-05</LastPlayed>
+					<NumTimesPlayed>8</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>92759494</Score>
+						<PercentDP>0.848700</PercentDP>
+						<SurviveSeconds>128.751129</SurviveSeconds>
+						<MaxCombo>244</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:56:03</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>1</W5>
+							<W4>2</W4>
+							<W3>28</W3>
+							<W2>97</W2>
+							<W1>218</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>11</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>82113655</Score>
@@ -126506,8 +126910,35 @@
 			</Steps>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>8</NumTimesPlayed>
-					<LastPlayed>2026-11-11</LastPlayed>
+					<NumTimesPlayed>9</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>92502831</Score>
+						<PercentDP>0.850000</PercentDP>
+						<SurviveSeconds>153.252121</SurviveSeconds>
+						<MaxCombo>62</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:58:56</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>8</W4>
+							<W3>35</W3>
+							<W2>76</W2>
+							<W1>193</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>66</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier06</Grade>
 						<Score>92279743</Score>
@@ -126559,33 +126990,6 @@
 						<HoldNoteScores>
 							<LetGo>0</LetGo>
 							<Held>66</Held>
-							<MissedHold>0</MissedHold>
-						</HoldNoteScores>
-					</HighScore>
-					<HighScore>
-						<Grade>Tier03</Grade>
-						<Score>91153006</Score>
-						<PercentDP>0.837700</PercentDP>
-						<SurviveSeconds>152.282883</SurviveSeconds>
-						<MaxCombo>124</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-04-29 21:40:22</DateTime>
-						<PlayerGuid/>
-						<TapNoteScores>
-							<HitMine>0</HitMine>
-							<AvoidMine>0</AvoidMine>
-							<CheckpointMiss>0</CheckpointMiss>
-							<Miss>0</Miss>
-							<W5>1</W5>
-							<W4>10</W4>
-							<W3>29</W3>
-							<W2>87</W2>
-							<W1>185</W1>
-							<CheckpointHit>0</CheckpointHit>
-						</TapNoteScores>
-						<HoldNoteScores>
-							<LetGo>2</LetGo>
-							<Held>64</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -134040,6 +134444,181 @@
 						<HoldNoteScores>
 							<LetGo>0</LetGo>
 							<Held>0</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
+		<Song Dir='Songs/Solo Kpop Pack/ASAP (Gundam-Dude)/'>
+			<Steps Description='Pad 1.00x [ab700e58abee] Hard' Difficulty='Edit' Hash='4027255324' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>191640295</Score>
+						<PercentDP>0.903500</PercentDP>
+						<SurviveSeconds>202.322159</SurviveSeconds>
+						<MaxCombo>180</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:35:17</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>3</W5>
+							<W4>0</W4>
+							<W3>23</W3>
+							<W2>146</W2>
+							<W1>399</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>133</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
+		<Song Dir='Songs/Solo Kpop Pack/Butterfly (Gundam-Dude)/'>
+			<Steps Description='Pad 1.00x [47dbefb52eb2] Hard' Difficulty='Edit' Hash='1462158870' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>178855141</Score>
+						<PercentDP>0.837000</PercentDP>
+						<SurviveSeconds>208.846603</SurviveSeconds>
+						<MaxCombo>112</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:40:49</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>4</Miss>
+							<W5>6</W5>
+							<W4>14</W4>
+							<W3>71</W3>
+							<W2>148</W2>
+							<W1>245</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>263</Held>
+							<MissedHold>1</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
+		<Song Dir='Songs/Solo Kpop Pack/Dumhdurum (Gundam-Dude)/'>
+			<Steps Description='Pad 1.00x [4961d5e0a6c1] Hard' Difficulty='Edit' Hash='2684207929' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier09</Grade>
+						<Score>167827587</Score>
+						<PercentDP>0.768800</PercentDP>
+						<SurviveSeconds>177.023148</SurviveSeconds>
+						<MaxCombo>94</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:44:23</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>4</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>7</Miss>
+							<W5>10</W5>
+							<W4>15</W4>
+							<W3>98</W3>
+							<W2>152</W2>
+							<W1>213</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>160</Held>
+							<MissedHold>1</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
+		<Song Dir='Songs/Solo Kpop Pack/Electric Shock (Kommisar)/'>
+			<Steps Description='Pad 1.00x [c0af86b98731] Hard' Difficulty='Edit' Hash='3551157002' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>95293168</Score>
+						<PercentDP>0.879400</PercentDP>
+						<SurviveSeconds>141.934753</SurviveSeconds>
+						<MaxCombo>155</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:47:19</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>3</W5>
+							<W4>3</W4>
+							<W3>32</W3>
+							<W2>122</W2>
+							<W1>251</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>153</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
+		<Song Dir='Songs/Solo Kpop Pack/I&apos;m So Sick (Gundam-Dude)/'>
+			<Steps Description='Pad 1.00x [15be423dfd75] Hard' Difficulty='Edit' Hash='630162100' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-11</LastPlayed>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>184418621</Score>
+						<PercentDP>0.868500</PercentDP>
+						<SurviveSeconds>154.139404</SurviveSeconds>
+						<MaxCombo>124</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-11 21:51:05</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>6</W5>
+							<W4>7</W4>
+							<W3>28</W3>
+							<W2>102</W2>
+							<W1>268</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>95</Held>
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
@@ -161558,5 +162137,6 @@
 		<CaloriesBurned Date='2026-12-07'>216.333054</CaloriesBurned>
 		<CaloriesBurned Date='2026-12-08'>220.981079</CaloriesBurned>
 		<CaloriesBurned Date='2026-12-09'>386.184723</CaloriesBurned>
+		<CaloriesBurned Date='2026-12-11'>685.431152</CaloriesBurned>
 	</CalorieData>
 </Stats>
