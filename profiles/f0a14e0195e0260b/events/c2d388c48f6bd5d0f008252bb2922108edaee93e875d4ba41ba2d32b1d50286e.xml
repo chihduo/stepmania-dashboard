@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR POP/Din Don Dan/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>81553757</Score>
+				<PercentDP>0.743600</PercentDP>
+				<SurviveSeconds>107.266319</SurviveSeconds>
+				<MaxCombo>125</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-10 11:55:19</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>4</Miss>
+					<W5>0</W5>
+					<W4>4</W4>
+					<W3>45</W3>
+					<W2>69</W2>
+					<W1>110</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>6</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>67ce4a08-c60e-4891-aee5-b23320b53c2b</StageGuid>
+				<Guid>fcb2fddc-ee53-4b83-a03a-fdbf1d2ce832</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

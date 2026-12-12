@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DJSuperNOVA/TURN IT UP/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>75980450</Score>
+				<PercentDP>0.641900</PercentDP>
+				<SurviveSeconds>143.202179</SurviveSeconds>
+				<MaxCombo>77</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-11-17 08:47:02</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>0</Miss>
+					<W5>1</W5>
+					<W4>17</W4>
+					<W3>105</W3>
+					<W2>84</W2>
+					<W1>101</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>16</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>76698f52-93d0-492b-a673-c51ddda403bc</StageGuid>
+				<Guid>a257443d-611d-45b0-ae6e-f5c46b5186ac</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

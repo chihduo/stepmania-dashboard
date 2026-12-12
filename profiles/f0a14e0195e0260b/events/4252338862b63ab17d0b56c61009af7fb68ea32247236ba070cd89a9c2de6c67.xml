@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Pump it up/Beethoven Virus/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>72092668</Score>
+				<PercentDP>0.628200</PercentDP>
+				<SurviveSeconds>104.303360</SurviveSeconds>
+				<MaxCombo>36</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-10-10 20:30:17</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>11</Miss>
+					<W5>5</W5>
+					<W4>25</W4>
+					<W3>59</W3>
+					<W2>78</W2>
+					<W1>108</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>0</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>e90ac7fb-3091-40a9-a7db-9bd962cdc5de</StageGuid>
+				<Guid>bf58d24f-b135-4689-a557-9b239dc02929</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

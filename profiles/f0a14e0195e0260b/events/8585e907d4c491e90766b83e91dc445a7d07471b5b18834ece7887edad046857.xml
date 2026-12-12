@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/O&apos;Reilly Originals/Frozen Puck to the Head/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>81247275</Score>
+				<PercentDP>0.718700</PercentDP>
+				<SurviveSeconds>121.480965</SurviveSeconds>
+				<MaxCombo>96</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-12-10 12:22:52</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>7</Miss>
+					<W5>5</W5>
+					<W4>8</W4>
+					<W3>70</W3>
+					<W2>86</W2>
+					<W1>157</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>6</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>27f69d7b-b3e4-4154-ae1c-d0abe07a9758</StageGuid>
+				<Guid>5f964b11-73d1-41f7-a7f7-b59cc0ecea4a</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

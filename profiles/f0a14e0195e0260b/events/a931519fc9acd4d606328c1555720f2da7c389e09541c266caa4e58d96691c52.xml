@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Video Games Mix/From the Depths of Time/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>80784816</Score>
+				<PercentDP>0.694800</PercentDP>
+				<SurviveSeconds>127.966614</SurviveSeconds>
+				<MaxCombo>54</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-20 19:46:30</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>8</Miss>
+					<W5>7</W5>
+					<W4>17</W4>
+					<W3>64</W3>
+					<W2>87</W2>
+					<W1>134</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>25</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>e21f7b9c-1104-4054-a888-fe3911812e4f</StageGuid>
+				<Guid>ae443acf-564e-42a2-a44c-fb91a6f91c78</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

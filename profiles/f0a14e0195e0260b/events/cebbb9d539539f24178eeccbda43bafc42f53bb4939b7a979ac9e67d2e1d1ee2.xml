@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Mario Max/Bowser&apos;s Castle/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>36999437</Score>
+				<PercentDP>0.423100</PercentDP>
+				<SurviveSeconds>97.983536</SurviveSeconds>
+				<MaxCombo>41</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-22 23:06:38</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>54</Miss>
+					<W5>8</W5>
+					<W4>23</W4>
+					<W3>62</W3>
+					<W2>45</W2>
+					<W1>53</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>0</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>0c360b1b-4e76-4b67-ac49-bfc4a8db361c</StageGuid>
+				<Guid>b6d7a858-854b-4c59-a2d2-e60b168f258a</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR K-POP/Q&amp;A/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>72624841</Score>
+				<PercentDP>0.633600</PercentDP>
+				<SurviveSeconds>150.973709</SurviveSeconds>
+				<MaxCombo>67</MaxCombo>
+				<Modifiers>1.25x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-28 19:49:58</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>7</Miss>
+					<W5>11</W5>
+					<W4>20</W4>
+					<W3>130</W3>
+					<W2>103</W2>
+					<W1>135</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>28</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>86bf21c1-2514-46d9-ae96-a16b007ed629</StageGuid>
+				<Guid>60d78580-aa73-4e66-ae57-81656b6d7407</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

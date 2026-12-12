@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Anime Colletion/Gundam Seed - Believe/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>79493146</Score>
+				<PercentDP>0.704900</PercentDP>
+				<SurviveSeconds>96.166321</SurviveSeconds>
+				<MaxCombo>73</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-02 21:39:57</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>0</Miss>
+					<W5>0</W5>
+					<W4>11</W4>
+					<W3>55</W3>
+					<W2>88</W2>
+					<W1>107</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>0</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>c58e7f64-49d7-405e-a458-4d7ed35ac18d</StageGuid>
+				<Guid>be3b8b42-8ddd-4c50-aafb-6bcde017ef14</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

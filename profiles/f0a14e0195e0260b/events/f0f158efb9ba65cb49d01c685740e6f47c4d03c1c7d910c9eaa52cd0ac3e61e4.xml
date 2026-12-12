@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Addict/The Fear/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>66090847</Score>
+				<PercentDP>0.548900</PercentDP>
+				<SurviveSeconds>85.001526</SurviveSeconds>
+				<MaxCombo>62</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-02 20:39:46</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>8</Miss>
+					<W5>5</W5>
+					<W4>13</W4>
+					<W3>70</W3>
+					<W2>54</W2>
+					<W1>50</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>1</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>3904e532-096f-4af7-a57a-f7f37c3b437c</StageGuid>
+				<Guid>7e5a6448-43ab-4680-a6fd-304b61c367c8</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

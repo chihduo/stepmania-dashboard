@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/VIRTUAL FANTASY/KAKUMEI x WAP/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>71484768</Score>
+				<PercentDP>0.636100</PercentDP>
+				<SurviveSeconds>114.549545</SurviveSeconds>
+				<MaxCombo>59</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-10 09:38:35</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>7</Miss>
+					<W5>1</W5>
+					<W4>20</W4>
+					<W3>91</W3>
+					<W2>86</W2>
+					<W1>115</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>2</LetGo>
+					<Held>6</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>82944b33-4720-4f78-ae28-a9f9ac53994c</StageGuid>
+				<Guid>d12c1f5d-93e5-4025-afa4-db15b3ca79ae</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

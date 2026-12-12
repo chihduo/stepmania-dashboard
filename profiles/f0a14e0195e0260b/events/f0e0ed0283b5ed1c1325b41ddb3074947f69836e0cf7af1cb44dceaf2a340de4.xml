@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Silverhawke Originals/Fire Cross/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>84740960</Score>
+				<PercentDP>0.724200</PercentDP>
+				<SurviveSeconds>112.196602</SurviveSeconds>
+				<MaxCombo>114</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-03 20:48:41</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>5</Miss>
+					<W5>4</W5>
+					<W4>14</W4>
+					<W3>72</W3>
+					<W2>103</W2>
+					<W1>137</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>47</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>0218b9a5-e7eb-4ece-ad25-4cf06920a5ce</StageGuid>
+				<Guid>6e5bb427-7b12-48b2-aad6-ab4e7b6ff6a5</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

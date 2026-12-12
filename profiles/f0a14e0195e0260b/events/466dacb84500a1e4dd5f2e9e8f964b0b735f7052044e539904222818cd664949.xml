@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/NEKONEKO forever/Suna no Shiro -The Castle of Sand-/'/>
+			<Steps Description='Pad 1.00x [1e623867cd62] Hard' Difficulty='Edit' Hash='3153754040' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>91855401</Score>
+				<PercentDP>0.833800</PercentDP>
+				<SurviveSeconds>133.419907</SurviveSeconds>
+				<MaxCombo>188</MaxCombo>
+				<Modifiers>NoMines, Overhead</Modifiers>
+				<DateTime>2026-12-12 20:54:33</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>1</W5>
+					<W4>1</W4>
+					<W3>31</W3>
+					<W2>99</W2>
+					<W1>163</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>45</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>04c4898d-6101-4b66-af92-80479e5634ca</StageGuid>
+				<Guid>d6ec139f-3508-4192-a88b-ca95308213b6</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

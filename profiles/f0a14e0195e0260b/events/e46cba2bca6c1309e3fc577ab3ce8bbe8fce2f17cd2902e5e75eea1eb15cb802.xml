@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Mintmania/fof/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier08</Grade>
+				<Score>88764363</Score>
+				<PercentDP>0.808200</PercentDP>
+				<SurviveSeconds>101.658714</SurviveSeconds>
+				<MaxCombo>95</MaxCombo>
+				<Modifiers>NoMines, Overhead, Clap</Modifiers>
+				<DateTime>2026-12-12 20:59:16</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>5</W5>
+					<W4>2</W4>
+					<W3>41</W3>
+					<W2>86</W2>
+					<W1>178</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>25</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>2ac610fb-6f83-4641-a095-90567238240d</StageGuid>
+				<Guid>bda41393-cb6b-4012-a4c6-313fa193ba46</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Video Games Mix/Face of Fact/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>82400940</Score>
+				<PercentDP>0.708900</PercentDP>
+				<SurviveSeconds>138.133652</SurviveSeconds>
+				<MaxCombo>56</MaxCombo>
+				<Modifiers>NoMines, FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-16 13:11:01</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>3</Miss>
+					<W5>0</W5>
+					<W4>16</W4>
+					<W3>85</W3>
+					<W2>90</W2>
+					<W1>125</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>44</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>96bacd67-1486-49bf-adea-a61024932426</StageGuid>
+				<Guid>37533441-f5b4-4223-a86d-73da91c875c0</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

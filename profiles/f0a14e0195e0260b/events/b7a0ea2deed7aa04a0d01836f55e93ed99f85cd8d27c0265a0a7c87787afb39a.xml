@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Cherry Step/みずいろ/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>15267215</Score>
+				<PercentDP>0.206800</PercentDP>
+				<SurviveSeconds>130.299271</SurviveSeconds>
+				<MaxCombo>18</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 15:30:59</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>171</Miss>
+					<W5>20</W5>
+					<W4>27</W4>
+					<W3>38</W3>
+					<W2>26</W2>
+					<W1>31</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>11</Held>
+					<MissedHold>24</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>caec54b6-053d-4f0b-a2b1-58cb7d4b557a</StageGuid>
+				<Guid>02ceae10-2c6c-4471-a659-9367fdbf4a79</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

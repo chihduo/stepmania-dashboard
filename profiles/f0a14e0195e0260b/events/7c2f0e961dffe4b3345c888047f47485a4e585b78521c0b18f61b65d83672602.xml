@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Mintmania/pedo/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>93053500</Score>
+				<PercentDP>0.870800</PercentDP>
+				<SurviveSeconds>91.958130</SurviveSeconds>
+				<MaxCombo>178</MaxCombo>
+				<Modifiers>NoMines, Overhead, Clap</Modifiers>
+				<DateTime>2026-12-12 21:11:40</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>2</W5>
+					<W4>1</W4>
+					<W3>16</W3>
+					<W2>61</W2>
+					<W1>168</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>22</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>50c9a1c9-51a2-40fd-a8a1-0d4116f2dd05</StageGuid>
+				<Guid>d13ef7b0-37fd-4613-aa16-8cd8e81f0213</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

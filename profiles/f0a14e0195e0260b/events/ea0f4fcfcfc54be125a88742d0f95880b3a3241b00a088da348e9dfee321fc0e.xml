@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Cherry Step/追憶の破片/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>51729594</Score>
+				<PercentDP>0.464600</PercentDP>
+				<SurviveSeconds>140.934616</SurviveSeconds>
+				<MaxCombo>22</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 15:28:04</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>37</Miss>
+					<W5>18</W5>
+					<W4>32</W4>
+					<W3>87</W3>
+					<W2>44</W2>
+					<W1>53</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>12</LetGo>
+					<Held>42</Held>
+					<MissedHold>5</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>fdc31a56-c5de-4f37-ae09-2e6e29579832</StageGuid>
+				<Guid>c67300c0-007b-4ede-a849-924af7f1aaa0</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

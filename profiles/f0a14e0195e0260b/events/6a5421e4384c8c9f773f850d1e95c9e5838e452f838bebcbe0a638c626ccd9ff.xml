@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR K-POP/Spring Breeze/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>88229679</Score>
+				<PercentDP>0.761900</PercentDP>
+				<SurviveSeconds>135.233200</SurviveSeconds>
+				<MaxCombo>177</MaxCombo>
+				<Modifiers>1.25x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-28 19:52:41</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>4</W5>
+					<W4>9</W4>
+					<W3>60</W3>
+					<W2>108</W2>
+					<W1>176</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>20</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>dff9d0d8-48b9-41e3-adee-da9c735a374c</StageGuid>
+				<Guid>04ed7c59-8ade-4318-a1fe-b6b83292fc02</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

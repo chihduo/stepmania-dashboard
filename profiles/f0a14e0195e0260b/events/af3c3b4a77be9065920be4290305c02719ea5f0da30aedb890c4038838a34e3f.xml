@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Cherry Step/have eyes only for you/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>453799</Score>
+				<PercentDP>0.041400</PercentDP>
+				<SurviveSeconds>137.884216</SurviveSeconds>
+				<MaxCombo>5</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 15:33:48</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>330</Miss>
+					<W5>8</W5>
+					<W4>6</W4>
+					<W3>10</W3>
+					<W2>2</W2>
+					<W1>4</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>8</Held>
+					<MissedHold>33</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>6ac19538-1ced-42d2-a351-446cb0576f65</StageGuid>
+				<Guid>e6d5ef27-f02d-4296-a6b3-40fb04aef5c1</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

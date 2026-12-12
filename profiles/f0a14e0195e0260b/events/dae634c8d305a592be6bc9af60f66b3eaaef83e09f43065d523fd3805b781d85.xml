@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Video Games Mix/Kitty-N song/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>77000195</Score>
+				<PercentDP>0.679600</PercentDP>
+				<SurviveSeconds>150.381927</SurviveSeconds>
+				<MaxCombo>68</MaxCombo>
+				<Modifiers>NoMines, FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-16 13:14:11</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>6</Miss>
+					<W5>9</W5>
+					<W4>17</W4>
+					<W3>79</W3>
+					<W2>114</W2>
+					<W1>149</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>11</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>02d7b591-e30b-405f-af5e-6dd49d8d21e1</StageGuid>
+				<Guid>d74060c8-caac-4231-a1e4-296cd5c6b695</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

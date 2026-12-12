@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR K-POP/LION/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>75104362</Score>
+				<PercentDP>0.667400</PercentDP>
+				<SurviveSeconds>140.066467</SurviveSeconds>
+				<MaxCombo>42</MaxCombo>
+				<Modifiers>1.25x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-28 19:28:04</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>2</Miss>
+					<W5>6</W5>
+					<W4>34</W4>
+					<W3>101</W3>
+					<W2>87</W2>
+					<W1>116</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>72</Held>
+					<MissedHold>1</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>0a343f72-293d-4de6-a2d6-06fe0411ba8e</StageGuid>
+				<Guid>a1f6cb11-b7ce-4139-abeb-ba9ebe5f34be</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

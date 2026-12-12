@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/NEKONEKO forever/loose/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>48493327</Score>
+				<PercentDP>0.448500</PercentDP>
+				<SurviveSeconds>119.483315</SurviveSeconds>
+				<MaxCombo>21</MaxCombo>
+				<Modifiers>0.75x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 17:52:31</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>54</Miss>
+					<W5>30</W5>
+					<W4>59</W4>
+					<W3>99</W3>
+					<W2>54</W2>
+					<W1>68</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>55</Held>
+					<MissedHold>8</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>eca60832-52fd-4301-aabc-b65c38d6cc2b</StageGuid>
+				<Guid>c8ddfe3f-bb83-45e8-ab31-b8a54e551e38</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Video Games Mix/JENOVA/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>140254566</Score>
+				<PercentDP>0.650100</PercentDP>
+				<SurviveSeconds>158.432938</SurviveSeconds>
+				<MaxCombo>60</MaxCombo>
+				<Modifiers>NoMines, FailOff, Overhead</Modifiers>
+				<DateTime>2022-01-16 13:27:49</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>26</Miss>
+					<W5>6</W5>
+					<W4>37</W4>
+					<W3>81</W3>
+					<W2>92</W2>
+					<W1>101</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>100</Held>
+					<MissedHold>2</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>80fb85d9-5a5b-421c-aa28-dcb5cddc10ec</StageGuid>
+				<Guid>aca5c4fe-032e-40d3-ac9c-11c6188ebab3</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

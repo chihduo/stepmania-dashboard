@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Anime Extreme Magna Pack/(Serial Experiments Lain) Duvet/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>68264299</Score>
+				<PercentDP>0.677600</PercentDP>
+				<SurviveSeconds>111.532883</SurviveSeconds>
+				<MaxCombo>32</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-22 20:49:57</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>38</Miss>
+					<W5>6</W5>
+					<W4>15</W4>
+					<W3>68</W3>
+					<W2>68</W2>
+					<W1>77</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>2</LetGo>
+					<Held>143</Held>
+					<MissedHold>8</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>0218050d-8718-4426-abeb-a9064d41eec5</StageGuid>
+				<Guid>46f8e9f0-f0ea-41f2-ad7c-ccc77ce8ea4f</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

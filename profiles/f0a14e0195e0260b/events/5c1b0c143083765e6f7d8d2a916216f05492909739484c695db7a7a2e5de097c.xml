@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR POP/Baby I_m Yours/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>56307079</Score>
+				<PercentDP>0.528100</PercentDP>
+				<SurviveSeconds>111.966301</SurviveSeconds>
+				<MaxCombo>38</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-08 08:24:23</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>34</Miss>
+					<W5>15</W5>
+					<W4>31</W4>
+					<W3>89</W3>
+					<W2>60</W2>
+					<W1>68</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>53</Held>
+					<MissedHold>11</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>b04211d2-2d0f-48fb-ae3e-976566db735d</StageGuid>
+				<Guid>979f519b-47d1-41eb-a4eb-a50b165dd3b5</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

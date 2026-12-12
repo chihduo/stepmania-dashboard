@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/PIU UCS/MS056 IVE - Accendio/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>92859634</Score>
+				<PercentDP>0.862100</PercentDP>
+				<SurviveSeconds>128.510681</SurviveSeconds>
+				<MaxCombo>169</MaxCombo>
+				<Modifiers>NoMines, Overhead, Clap</Modifiers>
+				<DateTime>2026-12-12 21:19:12</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>0</Miss>
+					<W5>3</W5>
+					<W4>3</W4>
+					<W3>28</W3>
+					<W2>96</W2>
+					<W1>262</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>19</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>5a008847-f3eb-4502-afc9-4861c2b33764</StageGuid>
+				<Guid>8b60159b-7132-4287-a494-1efa8c681e70</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

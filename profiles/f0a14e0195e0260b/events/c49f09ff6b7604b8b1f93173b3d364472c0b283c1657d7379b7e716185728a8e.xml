@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Pump it up/Baroque Virus/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier05</Grade>
+				<Score>76933362</Score>
+				<PercentDP>0.687400</PercentDP>
+				<SurviveSeconds>120.249641</SurviveSeconds>
+				<MaxCombo>60</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-10-10 20:28:20</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>25</Miss>
+					<W5>21</W5>
+					<W4>24</W4>
+					<W3>68</W3>
+					<W2>93</W2>
+					<W1>98</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>3</LetGo>
+					<Held>170</Held>
+					<MissedHold>11</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>a88972ea-8e68-4909-a7b3-c7e6a1691cfc</StageGuid>
+				<Guid>8decc9a9-2100-49dd-a189-ed7ef272b303</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

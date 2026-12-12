@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Cherry Step/LUNA/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>13524839</Score>
+				<PercentDP>0.199600</PercentDP>
+				<SurviveSeconds>116.868240</SurviveSeconds>
+				<MaxCombo>8</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 15:37:40</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>155</Miss>
+					<W5>19</W5>
+					<W4>33</W4>
+					<W3>38</W3>
+					<W2>27</W2>
+					<W1>25</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>11</Held>
+					<MissedHold>25</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>9c202544-468e-4a54-a459-a614a28ca6c5</StageGuid>
+				<Guid>01eb9075-c207-4a64-a758-194ff90718e0</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

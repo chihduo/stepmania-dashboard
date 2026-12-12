@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/VIRTUAL FANTASY/BUNGEE (Fall in Love)/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>129439</Score>
+				<PercentDP>0.023900</PercentDP>
+				<SurviveSeconds>118.963333</SurviveSeconds>
+				<MaxCombo>9</MaxCombo>
+				<Modifiers>FailOff, Overhead</Modifiers>
+				<DateTime>2021-12-30 20:19:58</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>261</Miss>
+					<W5>0</W5>
+					<W4>1</W4>
+					<W3>5</W3>
+					<W2>3</W2>
+					<W1>3</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>0</Held>
+					<MissedHold>5</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>2e26a3b4-5c34-412e-a07a-b4563b84e02f</StageGuid>
+				<Guid>69e6f927-0585-4128-a7c5-530d88ded739</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR K-POP/DALLA DALLA/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>73184191</Score>
+				<PercentDP>0.626300</PercentDP>
+				<SurviveSeconds>140.323975</SurviveSeconds>
+				<MaxCombo>63</MaxCombo>
+				<Modifiers>1.25x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-09-28 19:19:24</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>17</Miss>
+					<W5>7</W5>
+					<W4>31</W4>
+					<W3>110</W3>
+					<W2>119</W2>
+					<W1>124</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>45</Held>
+					<MissedHold>2</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>c1357a77-18a3-4496-aa43-53de8ac89c0c</StageGuid>
+				<Guid>1e807154-23c6-43ee-a0e9-9f112a6c2357</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

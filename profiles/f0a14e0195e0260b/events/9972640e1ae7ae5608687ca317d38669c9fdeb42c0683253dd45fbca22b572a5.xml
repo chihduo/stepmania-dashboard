@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/NEKONEKO forever/Mizuiro/'/>
+			<Steps Description='Pad 1.00x [0270e8325660] Hard' Difficulty='Edit' Hash='383115196' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>86169292</Score>
+				<PercentDP>0.772200</PercentDP>
+				<SurviveSeconds>135.328110</SurviveSeconds>
+				<MaxCombo>105</MaxCombo>
+				<Modifiers>NoMines, Overhead</Modifiers>
+				<DateTime>2026-12-12 20:49:33</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>0</Miss>
+					<W5>0</W5>
+					<W4>6</W4>
+					<W3>55</W3>
+					<W2>81</W2>
+					<W1>124</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>3</LetGo>
+					<Held>50</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>b1f5bfc0-cbba-42ee-a7a5-dbc760f50bd6</StageGuid>
+				<Guid>efea6977-b933-4e5a-a427-3669b61433b3</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Cherry Step/荒野に咲く祈り/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>22483680</Score>
+				<PercentDP>0.307900</PercentDP>
+				<SurviveSeconds>112.166237</SurviveSeconds>
+				<MaxCombo>19</MaxCombo>
+				<Modifiers>0.75x, FailOff, Overhead</Modifiers>
+				<DateTime>2021-08-19 16:38:51</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>126</Miss>
+					<W5>22</W5>
+					<W4>33</W4>
+					<W3>40</W3>
+					<W2>37</W2>
+					<W1>35</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>32</Held>
+					<MissedHold>16</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>58421eca-492f-4742-a0f8-3ab34931e9a7</StageGuid>
+				<Guid>849d9e7a-a066-4460-a0bf-5445bfb6bcfb</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
