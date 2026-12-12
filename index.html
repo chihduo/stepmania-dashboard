@@ -89,14 +89,13 @@
        background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
   .recent .meta{color:var(--muted);font-size:12px}
   .legend{margin-left:12px;font-size:11.5px}
+  .legend > span{display:inline-block;white-space:nowrap}
   .legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;
        vertical-align:middle;margin:0 4px 0 10px}
   .legend .sw.line{height:0;border-top:2px solid;width:14px;border-radius:0}
-  /* Wider multi-colour swatch for the Plays bar — holds 5 difficulty tiers */
-  .legend .sw.multi{width:55px;padding:0;display:inline-flex;overflow:hidden;
+  .legend .sw.multi{width:auto;display:inline-flex;overflow:hidden;
        border:1px solid var(--line)}
-  .legend .sw.multi span{flex:1;height:100%;display:block;border-radius:0;
-       width:auto;margin:0}
+  .legend .sw.multi span{width:10px;height:100%}
   .dot{transition:opacity .15s}
   .dot:hover{opacity:.6}
   /* Achievement cards (Hardest cleared, Most-improved, Trophy case) */
@@ -374,7 +373,13 @@ const fmt = n => n.toLocaleString();
 const DOW = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 
 function showTip(html,e){tip.innerHTML=html;tip.style.opacity=1;moveTip(e);}
-function moveTip(e){tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+12)+"px";}
+function moveTip(e){
+  const gap=12, w=tip.offsetWidth, h=tip.offsetHeight;
+  const x=e.clientX+gap+w<=innerWidth ? e.clientX+gap : e.clientX-gap-w;
+  const y=e.clientY+gap+h<=innerHeight ? e.clientY+gap : e.clientY-gap-h;
+  tip.style.left=Math.max(0,x)+"px";
+  tip.style.top=Math.max(0,y)+"px";
+}
 function hideTip(){tip.style.opacity=0;}
 
 // ---- vertical bar chart (SVG) ----
@@ -526,13 +531,10 @@ function scrollToHash(){
 }
 window.addEventListener("hashchange", scrollToHash);
 
-// Shared difficulty palette — used by the "Plays by difficulty" card AND by
-// the colored segments inside each Plays-per-month bar. Edit + unknown plays
-// are folded into Medium upstream (in build_dashboard.py), so only these five
-// tiers ever appear in the per-month stacks.
+// The monthly stacks and the all-time difficulty chart share a palette.
 const DIFF_COLORS = {Beginner:"#7aa8ff", Easy:"#9be15d", Medium:"#ffe27a",
-                     Hard:"#ffa45d", Challenge:"#ff7a7a", Edit:"#c99bff"};
-const DIFF_STACK_ORDER = ["Beginner","Easy","Medium","Hard","Challenge"];
+                     Hard:"#ffa45d", Challenge:"#ff7a7a", Edit:"#73bd48"};
+const DIFF_STACK_ORDER = ["Edit","Beginner","Easy","Medium","Hard","Challenge"];
 
 function gradeLetter(t){return (DATA.gradeMap&&DATA.gradeMap[t])||t||"";}
 // Derive a letter from accuracy when config.json defines gradeThresholds, else
@@ -594,9 +596,7 @@ function render(d){
   const monthsSlots = d.playsMonthly.map(([m])=>({label:m,short:m.slice(2)}));
   const asBar  = arr => arr.map(([m,v],i)=>({...monthsSlots[i], v:v}));
   const asLine = arr => arr.map(([m,v])=>v==null?null:{label:m,v});
-  // Decorate the Plays bars with difficulty segments (bottom-up: Beginner →
-  // Challenge). The segment counts are emitted by build_dashboard.py — Edit
-  // and any unknown difficulty fold into Medium upstream, so no leakage here.
+  // Stack monthly plays from the baseline up, starting with Edit.
   const byDiff = d.playsMonthlyByDifficulty || [];
   const playsBars = asBar(d.playsMonthly).map((row, i) => {
     const buckets = (byDiff[i] && byDiff[i][1]) || {};
@@ -610,10 +610,7 @@ function render(d){
     {name:"Marvelous",     color: w1Col,   data: asLine(d.w1PctMonthly   ||[])},
   ], { every: Math.ceil(d.playsMonthly.length/12) });
 
-  // Build the legend dynamically. The Plays swatch is a wider multi-color
-  // strip showing the 5 difficulty tiers (Beginner→Challenge) that make up
-  // each month's stacked bar; everything else stays a 10px square / line stub.
-  const playsSw = `<span class="sw multi" title="Beginner → Challenge">`
+  const playsSw = `<span class="sw multi" title="${DIFF_STACK_ORDER.join(" → ")}">`
     + DIFF_STACK_ORDER.map(n => `<span style="background:${DIFF_COLORS[n]}" title="${n}"></span>`).join('')
     + `</span>Plays`;
   const rest = [
@@ -622,8 +619,8 @@ function render(d){
     ['sw line',w1Col,       'Marvelous'],
   ].map(([cls,col,name]) => cls === 'sw'
       ? `<span class="${cls}" style="background:${col}"></span>${name}`
-      : `<span class="${cls}" style="border-color:${col}"></span>${name}`).join('');
-  $("#legend-months").innerHTML = playsSw + rest;
+      : `<span class="${cls}" style="border-color:${col}"></span>${name}`);
+  $("#legend-months").innerHTML = [playsSw, ...rest].map(item=>`<span>${item}</span>`).join('');
   // months tracked (subtitle aggregate for #c-months)
   $("#cap-months").textContent =
     ` · ${fmt(d.playsMonthly.length)} months tracked`;

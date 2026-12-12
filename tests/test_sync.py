@@ -349,6 +349,21 @@ class SyncTests(unittest.TestCase):
         parsed=builder.parse_uploads(str(self.profile/'events'),lambda d:{'title':'','artist':''})
         self.assertEqual(parsed['recordedPlays'],1)
 
+    def test_monthly_plays_separate_converted_edits_from_medium(self):
+        for guid, difficulty in [('converted', 'Edit'), ('original', 'Medium')]:
+            path = self.event(guid)
+            record = ET.parse(path)
+            steps = record.find('.//Steps')
+            steps.set('Difficulty', difficulty)
+            if difficulty == 'Edit':
+                steps.set('Description', 'Pad 1.00x [1af0baded145] KB Edit')
+            record.write(path)
+        result = self.build()
+        self.assertEqual(result['playsMonthly'], [['2026-11', 3]])
+        self.assertEqual(result['playsMonthlyByDifficulty'], [['2026-11', {
+            'Beginner': 0, 'Easy': 0, 'Medium': 1, 'Hard': 1, 'Challenge': 0, 'Edit': 1
+        }]])
+
     def test_live_attempt_counter_rollback_keeps_published_count(self):
         root = ET.fromstring(self.stats)
         root.find('.//NumTimesPlayed').text = '3'

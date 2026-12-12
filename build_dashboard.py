@@ -769,13 +769,9 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
     m_miss = collections.Counter()
     m_taps = collections.Counter()
     m_dirs = collections.defaultdict(set)   # distinct song dirs per month
-    # Per-month play counts bucketed by difficulty. The dashboard renders these
-    # as the colored segments of each month's Plays bar. Edit and any unknown /
-    # missing difficulty silently merge into Medium so the visible palette stays
-    # to the five "normal" tiers.
-    DIFF_BUCKETS = ("Beginner", "Easy", "Medium", "Hard", "Challenge")
-    BUCKET_FOR = {d: d for d in DIFF_BUCKETS}
-    m_by_diff = collections.defaultdict(lambda: collections.Counter())
+    # Converted charts are recorded as Edit. Only missing or unknown tiers
+    # use the historical Medium fallback in the monthly bars.
+    m_by_diff = collections.defaultdict(collections.Counter)
     hour = [0] * 24
     dow = [0] * 7
     recent = []  # keep all, trim later
@@ -817,7 +813,7 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
             mo  = t.strftime("%Y-%m")
             daily[day] += 1
             monthly[mo] += 1
-            m_by_diff[mo][BUCKET_FOR.get(diff, "Medium")] += 1
+            m_by_diff[mo][diff if diff in DIFF_ORDER else "Medium"] += 1
             if d:
                 m_dirs[mo].add(d)
             hour[t.hour] += 1
@@ -887,7 +883,7 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
     # Build the monthly skill series aligned with playsMonthly months.
     months_sorted = sorted(monthly)
     distinct_m = [(mo, len(m_dirs[mo])) for mo in months_sorted]
-    plays_by_diff_m = [(mo, {b: m_by_diff[mo][b] for b in DIFF_BUCKETS}) for mo in months_sorted]
+    plays_by_diff_m = [(mo, {diff: m_by_diff[mo][diff] for diff in DIFF_ORDER}) for mo in months_sorted]
     accuracy_m = [(mo, round(100 * m_pct_sum[mo] / m_pct_n[mo], 2) if m_pct_n[mo] else None) for mo in months_sorted]
     w1pct_m    = [(mo, round(100 * m_w1[mo]      / m_taps[mo],  2) if m_taps[mo]  else None) for mo in months_sorted]
     misspct_m  = [(mo, round(100 * m_miss[mo]    / m_taps[mo],  2) if m_taps[mo]  else None) for mo in months_sorted]
