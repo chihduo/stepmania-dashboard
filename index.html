@@ -27,6 +27,7 @@
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
   .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden}
   .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+  .kpi.profile::before{background:var(--muted)}
   .kpi .v{font-size:26px;font-weight:700;letter-spacing:.3px}
   .kpi .l{color:var(--muted);font-size:12.5px;margin-top:2px}
   .kpi .s{color:var(--muted);font-size:11.5px;margin-top:6px;opacity:.85}
@@ -517,7 +518,36 @@ function wireBars(el){
 let DATA=null;
 let SONGS_BY_DIR={};        // dir -> song record (lookup for modal click)
 // Ranking-list grade hiding is letter-based (D-and-below + F) — see gradeHidden().
-fetch("./data.json").then(r=>r.json()).then(d=>{DATA=d;render(d);scrollToHash();})
+// Keep the complete sync history in data.json. Only the selected scores enter
+// the ranking, achievements and song panels, including upload-only charts.
+function clearedView(raw){
+  if(!raw.cleared) return raw; // Older snapshots predate per-score filtering.
+  const songs = new Map();
+  for(const song of [...raw.songs, ...raw.uploadOnly]){
+    for(const chart of song.charts){
+      const scores = chart.scores.filter(s => !s.excluded);
+      if(!scores.length) continue;
+      let row = songs.get(song.dir);
+      if(!row){
+        row = {...song, charts:[], plays:0, bestPct:null, bestGrade:"", last:""};
+        songs.set(song.dir, row);
+      }
+      const lastPlayed = scores[0].dt.slice(0,10); // newest first
+      row.charts.push({...chart, scores, plays:scores.length, lastPlayed});
+      row.plays += scores.length;
+      if(lastPlayed > row.last) row.last = lastPlayed;
+      for(const s of scores){
+        if(row.bestPct == null || s.pct > row.bestPct){
+          row.bestPct = s.pct;
+          row.bestGrade = s.grade;
+        }
+      }
+    }
+  }
+  return {...raw, ...raw.cleared, songs:[...songs.values()], profileTotals:raw.totals};
+}
+
+fetch("./data.json").then(r=>r.json()).then(d=>{DATA=clearedView(d);render(DATA);scrollToHash();})
   .catch(e=>{$("#meta").textContent="Failed to load data.json — "+e;});
 
 // Section anchors (#overview, #activity, #breakdowns, #recent-plays, #ranking)
@@ -559,7 +589,7 @@ function gradeHidden(letter){ return letter==='F' || (!!letter && letter[0]==='D
 function gcls(letter){ return (letter||'').replace(/[^A-Za-z].*$/,'') || (letter||''); }
 
 function render(d){
-  // Index every song (incl. D/F-only ones) so modal clicks always resolve.
+  // Index songs before the ranking hides low grades so modal clicks resolve.
   SONGS_BY_DIR = {};
   d.songs.forEach(s => { SONGS_BY_DIR[s.dir] = s; });
   const t=d.totals;
@@ -569,22 +599,29 @@ function render(d){
   const prefix = player ? `${esc(player)}'s ` : "";
   document.title = (player ? `${player}'s ` : "") + "StepMania Play Dashboard";
   $("#h1").innerHTML = `${prefix}StepMania <span class="g">Play Dashboard</span>`;
-  // meta line
-  $("#meta").innerHTML =
-    `Recorded plays span <b>${d.firstPlay.slice(0,10)}</b> → <b>${d.lastPlay.slice(0,10)}</b> · `+
-    `last played <b>${d.profile.lastPlayed}</b> · generated ${d.generated.replace("T"," ").slice(0,16)}`;
+  const profile=d.profileTotals || t;
+  const span=d.firstPlay ? `<b>${d.firstPlay.slice(0,10)}</b> → <b>${d.lastPlay.slice(0,10)}</b>` : "";
+  const period=d.cleared
+    ? (span ? `Recorded clears ${span} · only passing grades count` : "No recorded clears")
+    : `Recorded plays ${span} · last played <b>${d.profile.lastPlayed}</b>`;
+  $("#meta").innerHTML = `${period} · generated ${d.generated.replace("T"," ").slice(0,16)}`;
 
-  // KPI cards
+  // Only whole-profile data exists for sessions and calories.
+  const coverage=(n, label)=> n===t.songsPlayed ? label : `${fmt(n)} of ${fmt(t.songsPlayed)} clears`;
+  const time=t.gameplaySeconds < 60 ? t.gameplaySeconds+" s"
+    : hrs < 1 ? Math.round(t.gameplaySeconds/60)+" min" : hrs.toFixed(1)+" h";
   const kpi=[
-    ["Songs played", fmt(t.songsPlayed), "all-time stage count"],
-    ["Distinct songs", fmt(d.distinctSongs), `across ${d.packs.length} packs`],
-    ["Sessions", fmt(t.sessions), "times you booted in"],
-    ["Time on pad", hrs.toFixed(0)+" h", "active gameplay only"],
-    ["Calories", fmt(Math.round(t.calories)), "kcal, StepMania estimate"],
-    ["Steps hit", fmt(t.tapsAndHolds), `+ ${fmt(t.jumps)} jumps`],
+    ["Songs played", fmt(t.songsPlayed), d.cleared ? "recorded clears" : "all-time stage count"],
+    ["Distinct songs", fmt(d.distinctSongs), `across ${fmt(d.packs.length)} ${d.packs.length===1?"pack":"packs"}`],
+    ["Time on pad", d.cleared && !t.timedPlays ? "—" : time,
+      d.cleared ? coverage(t.timedPlays, "recorded play time") : "active gameplay only"],
+    ["Steps hit", d.cleared ? (t.judgedPlays ? fmt(t.stepsHit) : "—") : fmt(t.tapsAndHolds),
+      d.cleared ? coverage(t.judgedPlays, "W1–W5 judgments") : `+ ${fmt(t.jumps)} jumps`],
+    ["Sessions", fmt(profile.sessions), "all profile sessions", "profile"],
+    ["Calories", fmt(Math.round(profile.calories)), "kcal · all attempts", "profile"],
   ];
-  $("#kpis").innerHTML = kpi.map(([l,v,s])=>
-    `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
+  $("#kpis").innerHTML = kpi.map(([l,v,s,group])=>
+    `<div class="kpi ${group||''}"><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`).join("");
 
   // plays per month + skill trend (grouped bars + lines on right %-axis)
   const c = (d.theme && d.theme.colors) || {};
@@ -627,30 +664,29 @@ function render(d){
   // calories per month
   const calTot = d.monthlyCalories.reduce((a,[,c])=>a+c,0);
   $("#cap-cal").textContent =
-    `kcal estimated by StepMania · ${fmt(Math.round(calTot))} kcal total`;
+    `All attempts · ${fmt(Math.round(calTot))} kcal estimated by StepMania`;
   vbars($("#c-cal"), d.monthlyCalories.map(([m,c])=>({label:m,short:m.slice(2),v:Math.round(c)})),
         {color:"var(--warn)", every: Math.ceil(d.monthlyCalories.length/8), fmtv:v=>fmt(v)+" kcal"});
   // hour of day
   const peakHr = d.hourOfDay.indexOf(Math.max(...d.hourOfDay));
   $("#cap-hour").textContent =
-    `Local time recorded on each play · Peak: ${String(peakHr).padStart(2,'0')}:00`;
+    d.recordedPlays ? `Local time · peak at ${String(peakHr).padStart(2,'0')}:00` : "No recorded plays";
   vbars($("#c-hour"), d.hourOfDay.map((n,i)=>({label:i+":00",short:String(i),v:n})),
         {color:"#7aa8ff", every:3});
   // day of week
   const dowTot=d.dayOfWeek.reduce((a,b)=>a+b,0);
   const peak=DOW[d.dayOfWeek.indexOf(Math.max(...d.dayOfWeek))];
-  $("#cap-dow").textContent=`Busiest day: ${peak} · ${fmt(dowTot)} plays total`;
+  $("#cap-dow").textContent=dowTot ? `Busiest day ${peak} · ${fmt(dowTot)} plays total` : "No recorded plays";
   hbars($("#c-dow"), d.dayOfWeek.map((n,i)=>({label:DOW[i],v:n})), {color:"#7aa8ff"});
 
   // difficulty (ordered) — color ramp follows the grade palette
   const diffItems=d.diffOrder.filter(k=>d.byDifficulty[k]!=null)
         .map(k=>({label:k,v:d.byDifficulty[k],color:DIFF_COLORS[k]}));
   const diffTot = diffItems.reduce((a,b)=>a+b.v,0);
-  $("#cap-diff").textContent = `All-time stage counts · ${fmt(diffTot)} total`;
+  $("#cap-diff").textContent = `${d.cleared ? "Recorded clears" : "All-time stage counts"} · ${fmt(diffTot)} total`;
   hbars($("#c-diff"), diffItems, {});
 
-  // grade distribution — StepMania's per-tier stage tally (aggregate, so it
-  // stays on the tier map even when gradeThresholds is set). Individual bars
+  // Grade distribution uses the recorded tiers in both display modes. Individual bars
   // for Tier01-07 ("A" and above on the current default theme's ladder); the
   // fine-grained lower tiers (Tier08+) are folded into one residual bar so a
   // handful of low-grade stages doesn't grow a long tail of tiny bars.
@@ -687,13 +723,11 @@ function render(d){
   buildTable(d);
   buildRecent(d);
 
-  $("#footer").innerHTML =
-    `<b>Data sources:</b> aggregates &amp; play counts from <code>MachineProfile/Stats.xml</code>; `+
-    `timeline &amp; recent plays from ${fmt(d.recordedPlays)} per-play files in <code>Save/Upload/</code>; `+
-    `song titles &amp; artists from the <code>Cache/Songs</code> metadata cache.<br>`+
-    `Grade letters (AAAA…F) are an approximate mapping of StepMania's Tier01–Tier07 and depend on your theme. `+
-    `"Songs played" counts every stage incl. retries; "Distinct songs" counts unique charts with ≥1 play.<br>`+
-    `Rebuild after new sessions: <code>python3 build_dashboard.py</code>.`;
+  $("#footer").innerHTML = d.cleared
+    ? `Counts use dated passing scores from <code>Stats.xml</code> and <code>Save/Upload/</code>. `+
+      `Each recorded pass counts once, including successful retries. Older saves may lack scores or a separate finish flag.<br>`+
+      `Time on pad uses recorded survival time adjusted for music rate. Sessions and calories cover the entire profile.`
+    : `Profile totals from <code>Stats.xml</code> · ${fmt(d.recordedPlays)} plays from <code>Save/Upload/</code>.`;
 }
 
 // ---------- song ranking table ----------
@@ -701,7 +735,7 @@ let sortK="plays", sortAsc=false, page=0, filtered=[];
 const PER=50;
 // Ranking window tabs — winSpan is a span in days (as a string key into each
 // song's "pw" counts) or null for all-time. Windows are anchored at the LAST
-// recorded play (see build_dashboard.py WINDOW_SPANS), so a play break never
+// recorded clear (see build_dashboard.py WINDOW_SPANS), so a play break never
 // empties a tab.
 let winSpan=null;
 const WIN_LABELS={"7":"7 days","30":"30 days","90":"90 days","180":"180 days","365":"12 months"};
@@ -748,8 +782,7 @@ function buildTable(d){
 }
 function applyTable(){
   const q=$("#q").value.trim().toLowerCase();
-  // D/F filter happens here (previously in Python) so the full song list
-  // stays reachable by the modal click handler via SONGS_BY_DIR.
+  // Apply the ranking filter here so low grades remain accessible in song details.
   filtered=DATA.songs.filter(s=> !gradeHidden(displayGrade(s.bestGrade||"", s.bestPct))
         && winPlays(s)>0
         && (!q || s.song.toLowerCase().includes(q)
@@ -1095,6 +1128,11 @@ function navStep(delta){
   modalEl.scrollTop = 0;
 }
 
+function playCount(n){
+  const label = DATA.cleared ? "clear" : "lifetime play";
+  return `${fmt(n)} ${label}${n===1?'':'s'}`;
+}
+
 function renderSongModal(song, chartIdx){
   const charts = song.charts || [];
   const chart = charts[chartIdx] || null;
@@ -1103,7 +1141,7 @@ function renderSongModal(song, chartIdx){
   const banner = `<img class="banner-lg" loading="lazy" decoding="async"
        src="${song.banner||'nobanner.svg'}"
        onerror="this.onerror=null;this.src='nobanner.svg'" alt="">`;
-  // Header lifetime stats
+  // Header statistics for the selected history
   const playedDates = [];
   charts.forEach(c => { if(c.lastPlayed) playedDates.push(c.lastPlayed);
                         (c.scores||[]).forEach(s=>{ if(s.dt) playedDates.push(s.dt.slice(0,10)); }); });
@@ -1114,7 +1152,7 @@ function renderSongModal(song, chartIdx){
     const showStyle = charts.some(other=>other.diff===c.diff && other.stepstype!==c.stepstype);
     const style = showStyle && c.stepstype ? " · "+esc(c.stepstype.replace(/-/g," ")) : "";
     const mt = c.meter ? `<span class="mt">${c.meter}</span>` : "";
-    return `<button class="tab ${i===chartIdx?'active':''}" data-i="${i}" aria-pressed="${i===chartIdx}">${esc(c.diff)}${style} ${mt} <span class="n">${fmt(c.plays)} lifetime play${c.plays===1?'':'s'}</span></button>`;
+    return `<button class="tab ${i===chartIdx?'active':''}" data-i="${i}" aria-pressed="${i===chartIdx}">${esc(c.diff)}${style} ${mt} <span class="n">${playCount(c.plays)}</span></button>`;
   }).join("");
   modalContent.innerHTML = `
     <div class="head">
@@ -1123,7 +1161,7 @@ function renderSongModal(song, chartIdx){
         <h2 id="modalTitle">${esc(song.song)}</h2>
         <div class="who">${song.artist?esc(song.artist)+' · ':''}${esc(song.pack)}</div>
         <div class="stats">
-          <b>${fmt(song.plays)}</b> lifetime plays · best recorded <b>${bestPct}</b> ${gp}
+          <b>${playCount(song.plays)}</b> · best recorded <b>${bestPct}</b> ${gp}
           ${first ? `<br>first recorded <b>${first}</b> · last <b>${last}</b>` : ''}
         </div>
       </div>
@@ -1141,8 +1179,8 @@ function renderChartPanels(host, chart){
   const scores = chart.scores || [];
   const history = `<div class="chart-history">
     <h3>${esc(chart.diff)}${chart.stepstype ? ' · '+esc(chart.stepstype.replace(/-/g,' ')) : ''}</h3>
-    <p>${fmt(chart.plays)} lifetime play${chart.plays===1?'':'s'} ·
-       ${fmt(scores.length)} detailed record${scores.length===1?'':'s'} available</p>
+    <p>${playCount(chart.plays)}${DATA.cleared ? '' :
+       ` · ${fmt(scores.length)} detailed record${scores.length===1?'':'s'} available`}</p>
   </div>`;
   if(!scores.length){
     host.innerHTML = history + '<div class="empty">No detailed scores to display.</div>' +
@@ -1197,7 +1235,7 @@ function renderChartPanels(host, chart){
       ${chartRadarPanelHtml(chart, true)}
     </div>
     <div class="all-plays">
-      <h4>${esc(chart.diff)}: all ${fmt(scores.length)} available score record${scores.length===1?'':'s'} (newest first)</h4>
+      <h4>${esc(chart.diff)} · ${DATA.cleared ? "Recorded clears" : "Available scores"} (newest first)</h4>
       <div class="tbl-wrap"><table>
         <thead><tr>
           <th>When</th><th class="num">%</th><th>Grade</th>

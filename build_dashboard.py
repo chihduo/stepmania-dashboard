@@ -60,7 +60,7 @@ DIFF_ORDER = ["Beginner", "Easy", "Medium", "Hard", "Challenge", "Edit"]
 # Ranking-table time windows (days), anchored at the LAST recorded play — "your
 # most recent N days of activity" — so a break from the game never empties a
 # tab. 365 renders as "12 months" in the UI (labels: WIN_LABELS in index.html).
-# Computed from the per-play Upload log; tabs are hidden when no log exists.
+# The dashboard uses the merged passing scores. Hide tabs when there are none.
 WINDOW_SPANS = (7, 30, 90, 180, 365)
 
 # App config. Portable settings (colors, topN, artistAliases) load from
@@ -195,7 +195,7 @@ def grade_letter(tier, pct, cfg):
 
 # Grades hidden from the ranking list and recent plays (D and below, plus F).
 # Letter-based so it works in both display modes. Only affects those two lists —
-# KPIs, timeline and breakdown charts keep all plays.
+# KPIs, timeline and breakdown charts include passing D grades.
 def grade_hidden(letter):
     return letter == "F" or (bool(letter) and letter[0] == "D")
 
@@ -413,7 +413,7 @@ def merge_upload_scores(songs, upload_scores):
                 if legacy[fp]:
                     legacy[fp] -= 1
                     continue
-                new.append(sc)
+                new.append(sc.copy())  # Each chart can flag duplicate Edit entries independently.
                 if sc.get("id"):
                     have_ids.add(sc["id"])
             if not new:
@@ -755,9 +755,51 @@ def parse_stats(stats_path, meta, banner=lambda d: "", song_aliases=None):
 # --------------------------------------------------------------------------
 def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=None):
     files = sorted(glob.glob(os.path.join(upload_dir, "*.xml")))
+    by_chart = collections.defaultdict(list)
+    plays = []
+    seen_guids = set()
+    for f in files:
+        try:
+            root = load_xml(f)
+        except ET.ParseError:
+            continue
+        for h in root.findall(".//HighScoreForASongAndSteps"):
+            song_node = h.find("Song")
+            original_dir = song_node.get("Dir", "") if song_node is not None else ""
+            d = song_aliases.get(original_dir, original_dir) if song_aliases else original_dir
+            steps_node = h.find("Steps")
+            diff = steps_node.get("Difficulty", "?") if steps_node is not None else "?"
+            stepstype = steps_node.get("StepsType", "") if steps_node is not None else ""
+            hs = h.find("HighScore")
+            guid = txt(hs, "Guid")
+            if guid and guid in seen_guids:
+                continue
+            if guid:
+                seen_guids.add(guid)
+            dt = txt(hs, "DateTime")
+            if not dt:
+                continue
+            try:
+                t = datetime.datetime.strptime(dt, "%Y-%m-%d %H:%M:%S")
+            except ValueError:
+                continue
+            score = score_dict(hs)
+            if d:
+                if d != original_dir:
+                    score["sourceDir"] = original_dir
+                by_chart[(d, stepstype, diff)].append(score)
+            plays.append((t, d, diff, score))
+
+    # Keep the unfiltered log totals for sync's history checks, including failures.
+    result = play_activity(plays, meta, banner, cfg)
+    result["uploadScores"] = by_chart
+    return result
+
+
+def play_activity(plays, meta, banner, cfg):
+    """Build aligned charts, recent rows and ranking windows for one set of plays."""
     daily = collections.Counter()
     monthly = collections.Counter()
-    monthly_cal = collections.Counter()  # not in uploads; left for parity
     # Per-month skill aggregates for the combo chart.
     # Accuracy = mean(PercentDP) per play (so each play weighted equally).
     # W1% and Miss% = note-count-weighted (sum_w1 / sum_total_hits) so a long
@@ -775,88 +817,45 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
     hour = [0] * 24
     dow = [0] * 7
     recent = []  # keep all, trim later
-    # Every play's full score, keyed per chart — merged into the Stats.xml
-    # score lists later (Stats.xml lags the upload log mid-session).
-    by_chart = collections.defaultdict(list)
     all_plays = []  # (datetime, song dir) — feeds the ranking window counts
     total = 0
-    seen_guids = set()
     first = last = None
-    for f in files:
-        try:
-            root = load_xml(f)
-        except ET.ParseError:
-            continue
-        for h in root.findall(".//HighScoreForASongAndSteps"):
-            song_node = h.find("Song")
-            original_dir = song_node.get("Dir", "") if song_node is not None else ""
-            d = song_aliases.get(original_dir, original_dir) if song_aliases else original_dir
-            pack, name = song_parts(d)
-            steps_node = h.find("Steps")
-            diff = steps_node.get("Difficulty", "?") if steps_node is not None else "?"
-            stepstype = steps_node.get("StepsType", "") if steps_node is not None else ""
-            hs = h.find("HighScore")
-            guid = txt(hs, "Guid")
-            if guid and guid in seen_guids:
-                continue
-            if guid:
-                seen_guids.add(guid)
-            dt = txt(hs, "DateTime")
-            if not dt:
-                continue
-            try:
-                t = datetime.datetime.strptime(dt, "%Y-%m-%d %H:%M:%S")
-            except ValueError:
-                continue
-            total += 1
-            day = t.date().isoformat()
-            mo  = t.strftime("%Y-%m")
-            daily[day] += 1
-            monthly[mo] += 1
-            m_by_diff[mo][diff if diff in DIFF_ORDER else "Medium"] += 1
-            if d:
-                m_dirs[mo].add(d)
-            hour[t.hour] += 1
-            dow[t.weekday()] += 1  # 0=Mon
-            if first is None or t < first:
-                first = t
-            if last is None or t > last:
-                last = t
-            # Skill aggregates for the combo chart. Failed plays are excluded
-            # from all three curves (Accuracy, W1%, Miss%): a fail is usually
-            # an accident (injury, interruption) and ends mid-song with a wall
-            # of misses, which would distort the skill signal. Fails still
-            # count in the activity metrics above (plays bars, hour/day).
-            grade = txt(hs, "Grade")
-            if grade != "Failed":
-                pct = fnum(txt(hs, "PercentDP"), -1)
-                if pct >= 0:
-                    m_pct_sum[mo] += pct
-                    m_pct_n[mo]   += 1
-                tn = hs.find("TapNoteScores")
-                if tn is not None:
-                    counts = {c.tag: inum(c.text) for c in tn}
-                    taps = sum(counts.get(k, 0) for k in ("W1","W2","W3","W4","W5","Miss"))
-                    if taps > 0:
-                        m_w1[mo]   += counts.get("W1", 0)
-                        m_miss[mo] += counts.get("Miss", 0)
-                        m_taps[mo] += taps
-            if d:
-                score = score_dict(hs)
-                if d != original_dir:
-                    score["sourceDir"] = original_dir
-                by_chart[(d, stepstype, diff)].append(score)
-                all_plays.append((t, d))
-            m = meta(d)
-            recent.append({
-                "_dir": d,
-                "dt": dt, "song": m["title"] or name, "artist": m["artist"],
-                "pack": pack, "diff": diff,
-                "pct": round(fnum(txt(hs, "PercentDP")), 4),
-                "grade": grade,
-                "score": inum(txt(hs, "Score")),
-                "combo": inum(txt(hs, "MaxCombo")),
-            })
+    for t, d, diff, score in plays:
+        total += 1
+        day = t.date().isoformat()
+        mo  = t.strftime("%Y-%m")
+        daily[day] += 1
+        monthly[mo] += 1
+        m_by_diff[mo][diff if diff in DIFF_ORDER else "Medium"] += 1
+        if d:
+            m_dirs[mo].add(d)
+        hour[t.hour] += 1
+        dow[t.weekday()] += 1  # 0=Mon
+        if first is None or t < first:
+            first = t
+        if last is None or t > last:
+            last = t
+        grade = score["grade"]
+        pct = score["pct"]
+        if passing_grade(score, cfg):
+            if pct >= 0:
+                m_pct_sum[mo] += pct
+                m_pct_n[mo] += 1
+            judgments = score.get("j")
+            if judgments:
+                m_w1[mo] += judgments[0]
+                m_miss[mo] += judgments[5]
+                m_taps[mo] += sum(judgments)
+        if d:
+            all_plays.append((t, d))
+        pack, name = song_parts(d)
+        m = meta(d)
+        recent.append({
+            "_dir": d,
+            "dt": score["dt"], "song": m["title"] or name, "artist": m["artist"],
+            "pack": pack, "diff": diff, "pct": pct, "grade": grade,
+            "score": score["sc"], "combo": score["co"],
+        })
     recent.sort(key=lambda x: x["dt"], reverse=True)
     recent = [r for r in recent
               if not grade_hidden(grade_letter(r.get("grade") or "", r.get("pct"), cfg))]
@@ -882,18 +881,18 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
 
     # Build the monthly skill series aligned with playsMonthly months.
     months_sorted = sorted(monthly)
-    distinct_m = [(mo, len(m_dirs[mo])) for mo in months_sorted]
-    plays_by_diff_m = [(mo, {diff: m_by_diff[mo][diff] for diff in DIFF_ORDER}) for mo in months_sorted]
-    accuracy_m = [(mo, round(100 * m_pct_sum[mo] / m_pct_n[mo], 2) if m_pct_n[mo] else None) for mo in months_sorted]
-    w1pct_m    = [(mo, round(100 * m_w1[mo]      / m_taps[mo],  2) if m_taps[mo]  else None) for mo in months_sorted]
-    misspct_m  = [(mo, round(100 * m_miss[mo]    / m_taps[mo],  2) if m_taps[mo]  else None) for mo in months_sorted]
+    distinct_m = [[mo, len(m_dirs[mo])] for mo in months_sorted]
+    plays_by_diff_m = [[mo, {diff: m_by_diff[mo][diff] for diff in DIFF_ORDER}] for mo in months_sorted]
+    accuracy_m = [[mo, round(100 * m_pct_sum[mo] / m_pct_n[mo], 2) if m_pct_n[mo] else None] for mo in months_sorted]
+    w1pct_m    = [[mo, round(100 * m_w1[mo]      / m_taps[mo],  2) if m_taps[mo]  else None] for mo in months_sorted]
+    misspct_m  = [[mo, round(100 * m_miss[mo]    / m_taps[mo],  2) if m_taps[mo]  else None] for mo in months_sorted]
 
     return {
         "recordedPlays": total,
         "firstPlay": first.isoformat(sep=" ") if first else "",
         "lastPlay": last.isoformat(sep=" ") if last else "",
-        "playsDaily": sorted(daily.items()),
-        "playsMonthly": sorted(monthly.items()),
+        "playsDaily": [[day, daily[day]] for day in sorted(daily)],
+        "playsMonthly": [[mo, monthly[mo]] for mo in months_sorted],
         "playsMonthlyByDifficulty": plays_by_diff_m,
         "distinctSongsMonthly": distinct_m,
         "accuracyMonthly": accuracy_m,
@@ -902,9 +901,142 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=
         "hourOfDay": hour,
         "dayOfWeek": dow,
         "recent": recent[:150],
-        "uploadScores": by_chart,   # consumed by merge_upload_scores, not emitted
-        "windowCounts": win_counts,  # consumed in main() (per-song "pw"), not emitted
+        "windowCounts": win_counts,  # consumed as per-song "pw", not emitted
     }
+
+
+def passing_grade(score, cfg):
+    # A recorded tier is positive evidence of a pass. Never infer completion
+    # from the accuracy alone, or discard valid D grades hidden by the lists.
+    grade = score["grade"]
+    return (bool(re.fullmatch(r"Tier(?:0[1-9]|1\d|20)", grade))
+            and grade_letter(grade, score["pct"], cfg) != "F")
+
+
+def elapsed_seconds(score):
+    """SurviveSeconds advances with music speed. A bare 2x changes only scrolling."""
+    seconds = score.get("sv", 0)
+    match = re.search(r"(?:^|[\s,])(\d+(?:\.\d+)?)xMusic(?=$|[\s,])", score.get("m", ""), re.I)
+    rate = float(match[1]) if match else 1.0
+    return seconds / rate if 0 < seconds < float("inf") and rate > 0 else 0
+
+
+def upload_only_charts(songs, by_chart, meta, banner):
+    """Include plays the snapshot hasn't seen yet without adding profile counters."""
+    known = {(s["dir"], c["stepstype"], c["diff"]) for s in songs for c in s["charts"]}
+    extra = {}
+    for (d, style, diff), scores in by_chart.items():
+        if (d, style, diff) in known or not d.startswith(("Songs/", "AdditionalSongs/")):
+            continue
+        m = meta(d)
+        if d not in extra:
+            pack, name = song_parts(d)
+            extra[d] = {"dir": d, "song": m["title"] or name, "artist": m["artist"],
+                        "pack": pack, "banner": banner(d), "charts": []}
+        cm = m["charts"].get((style, diff), {})
+        extra[d]["charts"].append({
+            "stepstype": style, "diff": diff, "meter": chart_meter(cm.get("meter")),
+            "radar": cm.get("radar") or {},
+            "scores": sorted(scores, key=lambda s: s["dt"], reverse=True),
+        })
+    return list(extra.values())
+
+
+def mirrored_upload_ids(charts):
+    """Identify copies of an upload matched to a legacy score under a sibling Edit.
+
+    Older exports key charts only by style and difficulty. A matching profile
+    score has no event ID, while the same upload can appear with its ID on a
+    second chart. Reserve one ID per exact match, preserving distinct retries.
+    """
+    groups = collections.defaultdict(list)
+    for chart in charts:
+        groups[chart["stepstype"], chart["diff"]].append(chart)
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        legacy = collections.Counter()
+        uploads = {}
+        for chart in group:
+            for score in chart["scores"]:
+                if score.get("id"):
+                    uploads[score["id"]] = score_fingerprint(score)
+                else:
+                    legacy[score_fingerprint(score)] += 1
+        for guid, key in uploads.items():
+            if legacy[key]:
+                legacy[key] -= 1
+                yield guid
+
+
+def add_clear_stats(data):
+    """Project the merged history onto dated passing scores. Run after retention too.
+
+    Raw profile counters and upload counts must stay intact for sync verification.
+    Keep scores in one place so rankings and chart details use the same selection
+    as the overview, including when one upload appears under several Edit charts.
+    """
+    cfg = data["theme"]
+    songs = {}
+    plays = []
+    seen = set()
+    counts = collections.Counter()
+    grades = collections.Counter()
+    difficulty = collections.Counter()
+    seconds = 0.0
+    timed = hits = judged = 0
+    for song in data["songs"] + data["uploadOnly"]:
+        d = song["dir"]
+        songs.setdefault(d, song)
+        seen.update(mirrored_upload_ids(song["charts"]))
+        for chart in song["charts"]:
+            for score in chart["scores"]:
+                score["excluded"] = True
+                guid = score.get("id")
+                if not passing_grade(score, cfg) or (guid and guid in seen):
+                    continue
+                try:
+                    t = datetime.datetime.strptime(score["dt"], "%Y-%m-%d %H:%M:%S")
+                except ValueError:
+                    continue
+                if guid:
+                    seen.add(guid)
+                del score["excluded"]
+                diff = chart["diff"]
+                plays.append((t, d, diff, score))
+                counts[d] += 1
+                grades[score["grade"]] += 1
+                difficulty[diff if diff in DIFF_ORDER else "Medium"] += 1
+                elapsed = elapsed_seconds(score)
+                if elapsed:
+                    seconds += elapsed
+                    timed += 1
+                if score.get("j"):
+                    hits += sum(score["j"][:5])
+                    judged += 1
+
+    def meta(d):
+        return {"title": songs[d]["song"], "artist": songs[d]["artist"]}
+
+    view = play_activity(plays, meta, lambda d: songs[d]["banner"], cfg)
+    windows = view.pop("windowCounts")
+    for song in data["songs"] + data["uploadOnly"]:
+        d = song["dir"]
+        song.pop("pw", None)
+        pw = {str(span): values[d] for span, values in windows.items() if values[d]}
+        if pw:
+            song["pw"] = pw
+    by_song = [dict(songs[d], plays=n) for d, n in counts.items()]
+    view.update({
+        "totals": {"songsPlayed": len(plays), "gameplaySeconds": round(seconds),
+                   "timedPlays": timed, "stepsHit": hits, "judgedPlays": judged},
+        "distinctSongs": len(counts), "byGrade": grades, "byDifficulty": difficulty,
+        "packs": aggregate_packs(by_song),
+        "artists": aggregate_artists(by_song, cfg.get("artistAliases", {})),
+        "playWindows": ({"anchor": view["lastPlay"], "spans": list(WINDOW_SPANS)}
+                        if windows else None),
+    })
+    data["cleared"] = view
 
 
 # --- Banner cache (Cache/Banners) -------------------------------------------
@@ -1310,19 +1442,6 @@ def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, 
             c = canon.get((r.get("artist") or "").strip())
             if c:
                 r["artist"] = c
-        # Per-song play counts for the ranking-table window tabs ("pw"), only
-        # non-zero entries so data.json stays compact.
-        wc = up.get("windowCounts") or {}
-        if wc:
-            tagged = 0
-            for s in stats["songs"]:
-                pw = {str(span): wc[span][s["dir"]]
-                      for span in WINDOW_SPANS if wc.get(span, {}).get(s["dir"])}
-                if pw:
-                    s["pw"] = pw
-                    tagged += 1
-            print(f"  ranking windows: {len(wc)} spans, {tagged} songs with recent plays "
-                  f"(anchor {up['lastPlay'][:10]})")
     if cache_dir and hasattr(meta, "stats"):
         s = meta.stats
         tot = s["hit"] + s["miss"]
@@ -1373,10 +1492,12 @@ def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, 
         "playWindows": ({"anchor": up["lastPlay"], "spans": list(WINDOW_SPANS)}
                         if up.get("windowCounts") else None),
         "songs": stats["songs"],
+        "uploadOnly": upload_only_charts(stats["songs"], up.get("uploadScores", {}), meta, banner),
         "packs": stats["packs"],
         "artists": artists,
     }
 
+    add_clear_stats(data)
     os.makedirs(OUT_DIR, exist_ok=True)
     out_json = os.path.join(OUT_DIR, "data.json")
     with open(out_json, "w", encoding="utf-8") as fh:

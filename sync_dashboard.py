@@ -458,6 +458,8 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
     if previous:
         retention = preserve_published_history(previous, current)
         verify_history(previous, current)
+        # The baseline can restore profile-only scores that StepMania trimmed.
+        builder.add_clear_stats(current)
         if aliases:
             # Retention may attach a published event ID to a profile-only
             # score. Carry the original folder forward for the next check.

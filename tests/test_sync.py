@@ -37,7 +37,7 @@ class SyncTests(unittest.TestCase):
         root = ET.fromstring(self.stats)
         node = ET.Element('HighScoreForASongAndSteps')
         ET.SubElement(node, 'Song', {'Dir':SONG})
-        ET.SubElement(node, 'Steps', {'StepsType':'dance-single','Difficulty':'Hard'})
+        ET.SubElement(node, 'Steps', root.find('.//Steps').attrib)
         score = copy.deepcopy(root.find('.//HighScore'))
         ET.SubElement(score, 'Guid').text = guid
         ET.SubElement(score, 'PlayerGuid').text = who
@@ -349,6 +349,83 @@ class SyncTests(unittest.TestCase):
         parsed=builder.parse_uploads(str(self.profile/'events'),lambda d:{'title':'','artist':''})
         self.assertEqual(parsed['recordedPlays'],1)
 
+    def test_clear_counts_ignore_unfinished_attempts_and_failures_but_preserve_logs(self):
+        # The profile can contain starts with no score at all.
+        root = ET.fromstring(self.stats)
+        root.find('.//NumTimesPlayed').text = '18'
+        root.find('.//NumTotalSongsPlayed').text = '17'
+        ET.SubElement(root.find('GeneralData'), 'TotalGameplaySeconds').text = '999'
+        ET.ElementTree(root).write(self.profile/'Stats.xml')
+        # play-1 is already in Stats.xml and has no recorded time or judgments.
+        for grade in ('Tier04', 'Tier17', 'Failed', 'F', 'NoData', ''):
+            path = self.event('extra-' + grade)
+            event = ET.parse(path)
+            hs = event.find('.//HighScore')
+            hs.find('Grade').text = grade
+            hs.find('DateTime').text = '2026-12-28 21:00:00'
+            if grade.startswith('Tier'):
+                hs.find('DateTime').text = '2026-11-13 09:00:00'
+            if grade == 'Tier17':
+                hs.find('PercentDP').text = '0.30'
+            ET.SubElement(hs, 'SurviveSeconds').text = '150'
+            ET.SubElement(hs, 'Modifiers').text = '2x, Overhead, 1.5xMusic' if grade == 'Tier04' else '2x'
+            taps = ET.SubElement(hs, 'TapNoteScores')
+            for name, n in [('W1', 20), ('W5', 1), ('Miss', 3)]:
+                ET.SubElement(taps, name).text = str(n)
+            event.write(path)
+        data = self.build()
+        cleared = data['cleared']
+        self.assertEqual(data['totals']['songsPlayed'], 17)
+        self.assertEqual(data['totals']['gameplaySeconds'], 999)
+        self.assertEqual(data['songs'][0]['plays'], 18)
+        self.assertEqual(data['playsMonthly'], [['2026-11', 3], ['2026-12', 4]])
+        self.assertEqual(cleared['totals'], {
+            'songsPlayed': 3, 'timedPlays': 2, 'gameplaySeconds': 250, 'stepsHit': 42, 'judgedPlays': 2})
+        self.assertEqual(cleared['playsMonthly'], [['2026-11', 3]])
+        self.assertEqual(cleared['byDifficulty'], {'Hard': 3})
+        self.assertEqual(cleared['byGrade'], {'Tier01': 1, 'Tier04': 1, 'Tier17': 1})
+        self.assertEqual(cleared['artists'][0]['plays'], 3)
+        self.assertEqual(cleared['packs'][0]['plays'], 3)
+        self.assertEqual(cleared['lastPlay'], '2026-11-13 09:00:00')
+        self.assertEqual(data['songs'][0]['pw']['7'], 3)
+        self.assertEqual(sum(cleared['hourOfDay']), 3)
+        self.assertEqual(sum(cleared['dayOfWeek']), 3)
+        self.assertEqual(sum(bool(s.get('excluded')) for s in data['songs'][0]['charts'][0]['scores']), 4)
+        self.assertEqual(len(cleared['recent']), 2)  # The ranking still hides D.
+        self.assertEqual(self.build('retry', self.root/'site')['cleared'], cleared)
+
+    def test_failed_only_song_is_absent_from_clears_and_missing_fail_still_blocks_sync(self):
+        self.stats = self.stats.replace('Tier01', 'Failed')
+        (self.profile/'Stats.xml').write_text(self.stats)
+        path = self.event('play-1')
+        failed = self.build()
+        self.assertEqual(failed['recordedPlays'], 1)
+        for key in ('distinctSongs', 'recordedPlays'):
+            self.assertEqual(failed['cleared'][key], 0)
+        for key in ('recent', 'playsDaily', 'playsMonthly', 'artists', 'packs'):
+            self.assertEqual(failed['cleared'][key], [])
+        self.assertIsNone(failed['cleared']['playWindows'])
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing play files'):
+            self.build('retry', self.root/'site')
+
+    def test_one_play_on_two_edit_versions_counts_once(self):
+        self.stats = self.stats.replace('Difficulty="Hard"', 'Difficulty="Edit"')
+        self.event('play-1')
+        root = ET.fromstring(self.stats)
+        second = copy.deepcopy(root.find('.//Steps'))
+        second.set('Description', 'other version')
+        second.find('HighScoreList').remove(second.find('.//HighScore'))
+        root.find('.//Song').append(second)
+        ET.ElementTree(root).write(self.profile/'Stats.xml')
+        data = self.build()
+        self.assertEqual(data['cleared']['byDifficulty'], {'Edit': 1})
+        self.assertEqual(data['cleared']['playsMonthlyByDifficulty'][0][1]['Edit'], 1)
+        self.assertEqual(data['songs'][0]['pw']['7'], 1)
+        self.event('play-2')  # Same score and timestamp, distinct upload ID.
+        retry = self.build('retry', self.root/'site')
+        self.assertEqual(retry['cleared']['byDifficulty'], {'Edit': 2})
+
     def test_monthly_plays_separate_converted_edits_from_medium(self):
         for guid, difficulty in [('converted', 'Edit'), ('original', 'Medium')]:
             path = self.event(guid)
@@ -360,6 +437,9 @@ class SyncTests(unittest.TestCase):
             record.write(path)
         result = self.build()
         self.assertEqual(result['playsMonthly'], [['2026-11', 3]])
+        self.assertEqual(result['cleared']['playsMonthlyByDifficulty'], result['playsMonthlyByDifficulty'])
+        self.assertEqual(result['cleared']['totals']['songsPlayed'], 3)
+        self.assertEqual(result['cleared']['distinctSongs'], 1)
         self.assertEqual(result['playsMonthlyByDifficulty'], [['2026-11', {
             'Beginner': 0, 'Easy': 0, 'Medium': 1, 'Hard': 1, 'Challenge': 0, 'Edit': 1
         }]])
@@ -373,6 +453,7 @@ class SyncTests(unittest.TestCase):
         (self.profile/'Stats.xml').write_text(self.stats)
         current = self.build('restored', self.root/'site')
         self.assertEqual(current['recordedPlays'], 1)
+        self.assertEqual(current['cleared']['totals']['songsPlayed'], 1)
         song = current['songs'][0]
         self.assertEqual(song['plays'], 3)
         self.assertEqual(song['diffs'], {'Hard': 3})
@@ -403,6 +484,9 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(first['songs'], second['songs'])
         self.assertEqual(second['songs'], third['songs'])
         self.assertEqual(second['recordedPlays'], 1)
+        self.assertEqual(second['cleared']['totals']['songsPlayed'], 2)
+        self.assertEqual(first['cleared'], second['cleared'])
+        self.assertEqual(second['cleared'], third['cleared'])
         status = json.loads((self.root/'restored/sync-status.json').read_text())
         self.assertEqual(status['history_retention']['score_records'], 1)
         # Each fresh build restores the one absent input record; output stays identical.

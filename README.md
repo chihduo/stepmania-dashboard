@@ -1,6 +1,6 @@
 # StepMania Play-Activity Dashboard
 
-> _Last updated: **2026-11-12** — bump this date whenever you edit this file._
+> _Last updated: **2026-12-12** — bump this date whenever you edit this file._
 > _Pipeline doc: also see [`server/README.md`](server/README.md) and [`wsl/README.md`](wsl/README.md) for the daily WSL → server update path._
 >
 > ▶ **[Live demo](https://chihduo.github.io/stepmania-dashboard/)** — static
@@ -15,8 +15,8 @@ and offline.
 Click any row in **Recent plays** or the **Song ranking** to open a per-song
 detail modal: chart difficulty tabs, accuracy + W1% progression with max-combo
 bars, judgment breakdown across available records, hold-note reliability, the song's chart-difficulty profile
-(stream/voltage/air/freeze/chaos from the cache), and a table of every recorded
-score on that chart. Esc / click outside to close. Use **← / →** (or the
+(stream/voltage/air/freeze/chaos from the cache), and a table of recorded
+clears on that chart. Esc / click outside to close. Use **← / →** (or the
 chevrons in the header, or a horizontal swipe on touch) to step to the next /
 previous song in the list you opened from (the filtered ranking, or recent
 plays — your sort and search are preserved).
@@ -53,7 +53,7 @@ fires on initial load *and* on subsequent in-page hash changes.
 
 | Anchor | Section |
 |---|---|
-| `#overview` | KPI tiles at the top (totals, streaks, etc.) |
+| `#overview` | Recorded clears, distinct songs, time on pad, steps hit and profile totals |
 | `#activity` | Activity over time (monthly plays + skill trend, calories, hour-of-day, day-of-week) |
 | `#breakdowns` | Plays by difficulty, grades, top artists, top packs |
 | `#achievements` | Hardest charts cleared, most-improved songs, trophy case (FCs & MFCs) |
@@ -84,8 +84,8 @@ fires on initial load *and* on subsequent in-page hash changes.
 
 | Source | What it gives us | Required? |
 |---|---|---|
-| `…\Save\LocalProfiles\<id>\Stats.xml` **or** `…\Save\MachineProfile\Stats.xml` | Lifetime totals, per-song play counts (`NumTimesPlayed`), difficulty/grade/style breakdowns, per-day calories. A non-empty player profile under `LocalProfiles\` is preferred (the most recently played one wins); the machine profile is the fallback. | **Yes** (one of the two) |
-| `%APPDATA%\StepMania 5.1\Save\Upload\*.xml` | Per-play event log with exact timestamps → plays-over-time, hour-of-day, day-of-week, recent plays. Also merged into each chart's score list, since Stats.xml is only flushed periodically and caps its per-chart high-score lists. | Recommended |
+| `…\Save\LocalProfiles\<id>\Stats.xml` **or** `…\Save\MachineProfile\Stats.xml` | Retained scores, original profile counters for sync checks, session totals and daily calories. A non-empty player profile under `LocalProfiles\` is preferred (the most recently played one wins); the machine profile is the fallback. | **Yes** (one of the two) |
+| `%APPDATA%\StepMania 5.1\Save\Upload\*.xml` | Per-play scores, grades, timestamps, durations and judgments. Include the full log to cover plays missing from the profile’s limited high-score lists. | Recommended |
 | `%APPDATA%\StepMania 5.1\Cache\Songs\*` | Real song `#TITLE`, `#ARTIST`, per-chart `#METER` + `#RADARVALUES` (used by the song-detail modal). Without it, song = folder name, artist = blank, no chart difficulty meters. | Recommended |
 | `%APPDATA%\StepMania 5.1\Cache\Banners\*` | Per-song banner thumbnails (StepMania-proprietary ARGB1555 format — converted to PNG by the build). | Optional (placeholder used otherwise) |
 
@@ -185,11 +185,11 @@ Each play shows a letter grade. There are two modes:
   theme may not line up, since grade tiers are theme-defined — which is exactly
   why the accuracy-derived mode exists.
 
-`Failed → F` and `NoData → −` always, in either mode. "D and below" (plus F) are
-the grades hidden from the ranking list and recent plays. One exception: the
-**Breakdowns → grades** bar chart uses StepMania's lifetime per-tier stage tally
-(an aggregate with no per-play accuracy), so it stays on the tier map even in
-accuracy-derived mode.
+The dashboard uses the recorded tier to identify passing scores. A grade of
+`Failed` always maps to F. A custom threshold that displays F also excludes
+that play. D grades count as passes, though the ranking and recent lists hide
+them. **Breakdowns → grades** groups recorded passes by StepMania tier even
+when the individual scores display accuracy-derived letters.
 
 ## Deploy to nginx
 
@@ -355,43 +355,37 @@ Details, env-var overrides, and the WSL2 cron caveats are in
   `build_dashboard.py`, exposed to JS as `gradeMap`). See [Grades](#grades).
   `grade_letter()` (Python) and `displayGrade()` (`index.html`) implement the
   same two-mode logic; keep them in sync.
-- **"Songs played"** counts every stage including retries; **"Distinct songs"**
-  counts unique charts with ≥1 play.
-- Theme-internal placeholder `Themes/default/Other/` is excluded from the
-  ranking (it's not a real song).
-- **Skill-trend curves exclude failed plays.** The monthly Accuracy / W1% /
-  Miss% lines count completed plays only — a fail is usually an accident
-  (injury, interruption) that ends mid-song in a wall of misses and would
-  distort the skill signal. Failed plays still count everywhere activity is
-  measured: the plays-per-month bars, hour-of-day / day-of-week, and streaks.
-- **Ranking window tabs:** the song ranking has tabs for the last
-  7/30/90/180 days and 12 months (plus All time); **7 days** is the default
-  tab (All time when the bundle has no Upload log). Windows are computed from the
-  per-play Upload log and are **anchored at the last recorded play**, not at
-  "today" — so a break from the game never empties a tab; you're always looking
-  at your most recent N days *of activity* (the caption shows the exact date
-  range). In a window tab the Plays column reads `window / lifetime` and songs
-  with no plays in the window are omitted. Bundles without an Upload log get no
-  tabs (All time only, from Stats.xml aggregates). Best % / Grade / Last played
-  stay lifetime values in every tab.
-- **D/F filter:** songs whose *best* displayed grade is D-and-below or F are
-  hidden from the ranking list and recent plays. KPI totals, timeline and
-  breakdown charts still reflect all plays. The test is letter-based (so it
-  works in either grade mode): `gradeHidden()` for the ranking (client-side, so
-  the modal can still open) and `grade_hidden()` for the recent feed.
-- **Song details and lifetime counts:** opening a recent play selects that
-  play's difficulty. Select another difficulty tab to see its records. The
-  highlighted tab and heading identify the selected chart. Lifetime counts use
-  the profile's `NumTimesPlayed` and preserve higher counts already published.
-  Detailed records combine retained high scores in `Stats.xml`, distinct plays
-  from `Save/Upload`, and records preserved from earlier dashboard publications.
-  StepMania counts started attempts and caps its retained high scores, so there
-  can be fewer detailed records than lifetime plays. The window shows both counts and
-  explicitly reports any gap. Its progression, judgments and hold reliability
-  use the available records; missing details cannot be reconstructed from a count.
-- **`charts` array per song in `data.json`:** each song carries a `charts`
-  list with per-difficulty meter, radar profile, lifetime count and merged score
-  records. The modal renders from these; the ranking table uses song aggregates.
+- **Songs played** counts each dated passing score once, including successful
+  retries. **Distinct songs** counts song folders with at least one pass, after
+  applying any approved folder merges. Started attempts without a score, failures
+  (`Failed` or F), missing grades and `NoData` do not contribute. StepMania
+  stores passing grades as `Tier01` through `Tier20`. Older exports lack a
+  separate finish flag, so an early exit saved with a passing grade can still
+  count. Short songs have no minimum duration requirement.
+- **Time on pad** sums positive `SurviveSeconds` from those passes, divided by
+  the recorded music rate. For example, 150 song seconds at `1.5xMusic` take
+  100 seconds. Scroll speed modifiers such as `2x` have no effect. **Steps hit**
+  sums successful W1–W5 judgments. If only some passes have timing or judgment
+  data, the corresponding tile shows how many contributed. Sessions and
+  estimated calories remain profile-wide because the export has no per-song
+  breakdown for either.
+- **History coverage** depends on the available scores. The builder combines
+  the profile's retained high scores, the Upload log and scores recovered from
+  an earlier dashboard. It matches overlapping records once and includes new
+  uploads even before their charts appear in the profile. A profile without
+  complete logs can undercount older clears because StepMania caps high-score
+  lists. The dashboard never estimates missing clears from attempt counts.
+- **Activity, breakdowns and rankings** use the same clears as the overview.
+  Monthly totals include converted charts in the Edit segment. The ranking
+  windows cover 7, 30, 90, 180 or 365 days ending at the last recorded clear.
+  The default is 7 days. A window shows its count alongside the total recorded
+  clears for each song. Best grade and last play cover all recorded clears.
+  The ranking and recent lists still hide D grades.
+- **Song details** open on the selected difficulty. Other tabs show charts
+  with recorded clears. Achievements, progress, judgments and hold reliability
+  use only those scores. The original profile counters, upload counts and score
+  histories remain in `data.json` for sync validation. The page uses the
+  `cleared` summary and skips scores marked `excluded` when displaying charts.
 - **Banner cache is not actually PNG/JPG** despite the `.png` extension — it's
   a 32-byte StepMania `SurfaceHeader` (8 LE uint32s: w/h/pitch/RGBA-masks/bpp)
   followed by raw pixels. The current build handles 16-bit ARGB1555 (the only
