@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Beatvolt PIU/BAD/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier07</Grade>
+				<Score>91275495</Score>
+				<PercentDP>0.809800</PercentDP>
+				<SurviveSeconds>112.393539</SurviveSeconds>
+				<MaxCombo>169</MaxCombo>
+				<Modifiers>NoMines, Overhead, Clap</Modifiers>
+				<DateTime>2026-12-12 15:45:52</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>3</Miss>
+					<W5>1</W5>
+					<W4>3</W4>
+					<W3>34</W3>
+					<W2>105</W2>
+					<W1>168</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>26</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>57051f3e-39b8-4dac-a807-0c34315c6a4d</StageGuid>
+				<Guid>30d77359-22d1-4c56-a829-c06d03b45373</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

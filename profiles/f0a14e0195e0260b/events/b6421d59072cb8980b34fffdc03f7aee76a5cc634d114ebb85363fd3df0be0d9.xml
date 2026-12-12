@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/VIRTUAL FANTASY/LUV/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier09</Grade>
+				<Score>82531686</Score>
+				<PercentDP>0.741900</PercentDP>
+				<SurviveSeconds>133.359848</SurviveSeconds>
+				<MaxCombo>114</MaxCombo>
+				<Modifiers>NoMines, Overhead, Clap</Modifiers>
+				<DateTime>2026-12-12 15:35:44</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>4</W5>
+					<W4>14</W4>
+					<W3>57</W3>
+					<W2>110</W2>
+					<W1>158</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>19</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>192555f5-84af-4c58-a513-c47cad2c3e92</StageGuid>
+				<Guid>e247bd82-4e56-4418-ab45-2c7923bf9712</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
