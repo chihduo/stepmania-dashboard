@@ -563,8 +563,8 @@ window.addEventListener("hashchange", scrollToHash);
 
 // The monthly stacks and the all-time difficulty chart share a palette.
 const DIFF_COLORS = {Beginner:"#7aa8ff", Easy:"#9be15d", Medium:"#ffe27a",
-                     Hard:"#ffa45d", Challenge:"#ff7a7a", Edit:"#73bd48"};
-const DIFF_STACK_ORDER = ["Edit","Beginner","Easy","Medium","Hard","Challenge"];
+                     Hard:"#ffa45d", Challenge:"#ff7a7a", Edit:"#239864"};
+const DIFF_STACK_ORDER = ["Beginner","Edit","Easy","Medium","Hard","Challenge"];
 
 function gradeLetter(t){return (DATA.gradeMap&&DATA.gradeMap[t])||t||"";}
 // Derive a letter from accuracy when config.json defines gradeThresholds, else
@@ -633,7 +633,7 @@ function render(d){
   const monthsSlots = d.playsMonthly.map(([m])=>({label:m,short:m.slice(2)}));
   const asBar  = arr => arr.map(([m,v],i)=>({...monthsSlots[i], v:v}));
   const asLine = arr => arr.map(([m,v])=>v==null?null:{label:m,v});
-  // Stack monthly plays from the baseline up, starting with Edit.
+  // Stack monthly plays from the bottom up in the same order as the legend.
   const byDiff = d.playsMonthlyByDifficulty || [];
   const playsBars = asBar(d.playsMonthly).map((row, i) => {
     const buckets = (byDiff[i] && byDiff[i][1]) || {};
@@ -1425,6 +1425,8 @@ function renderProgressionPanel(scores){
 }
 
 function renderScoreRow(s, best){
+  const mods = (s.m||'').split(',').map(mod => mod.trim())
+    .filter(mod => mod && mod.toLowerCase() !== 'overhead').join(', ');
   const star = s===best ? '<span class="star" title="Best">★</span>' : '';
   const grade = s.grade ? displayGrade(s.grade, s.pct) : '';
   const gp = grade ? `<span class="pill g-${gcls(grade)}">${grade}</span>` : '';
@@ -1440,7 +1442,7 @@ function renderScoreRow(s, best){
     <td class="num">${fmt(w1)}</td>
     <td class="num ${missCls}">${fmt(miss)}</td>
     <td>${esc(held)}</td>
-    <td class="muted">${esc(s.m||'')}</td>
+    <td class="muted">${esc(mods)}</td>
   </tr>`;
 }
 </script>
