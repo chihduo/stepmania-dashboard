@@ -1114,8 +1114,10 @@ function renderSongModal(song, chartIdx){
   const last = song.last || (playedDates.length ? playedDates.reduce((a,b)=>a>b?a:b) : "");
   const bestPct = song.bestPct!=null ? (song.bestPct*100).toFixed(2)+"%" : "—";
   const tabs = charts.map((c,i)=>{
+    const showStyle = charts.some(other=>other.diff===c.diff && other.stepstype!==c.stepstype);
+    const style = showStyle && c.stepstype ? " · "+esc(c.stepstype.replace(/-/g," ")) : "";
     const mt = c.meter ? `<span class="mt">${c.meter}</span>` : "";
-    return `<button class="tab ${i===chartIdx?'active':''}" data-i="${i}" aria-pressed="${i===chartIdx}">${esc(c.diff)} ${mt} <span class="n">${fmt(c.plays)} lifetime play${c.plays===1?'':'s'}</span></button>`;
+    return `<button class="tab ${i===chartIdx?'active':''}" data-i="${i}" aria-pressed="${i===chartIdx}">${esc(c.diff)}${style} ${mt} <span class="n">${fmt(c.plays)} lifetime play${c.plays===1?'':'s'}</span></button>`;
   }).join("");
   modalContent.innerHTML = `
     <div class="head">

@@ -140,11 +140,10 @@ def verify_history(previous, current):
                              "restore the complete profile and Save/Upload")
 
 
-def verify_published_events(previous, events):
+def verify_published_events(previous, events, aliases=None):
     """A retained dashboard score must not hide a missing or altered upload event."""
     for song in previous.get("songs", []):
         for chart in song.get("charts", []):
-            key = (song["dir"], chart["stepstype"], chart["diff"])
             for score in chart.get("scores", []):
                 guid = score.get("id")
                 if not guid:
@@ -153,6 +152,10 @@ def verify_published_events(previous, events):
                 if event is None:
                     raise ValueError(f"Historical play event is missing: {guid} ({song['dir']}); "
                                      "restore the complete Save/Upload history")
+                original = score.get("sourceDir", song["dir"])
+                if (aliases or {}).get(original, original) != song["dir"]:
+                    raise ValueError(f"Invalid historical song mapping for {guid}")
+                key = (original, chart["stepstype"], chart["diff"])
                 if event[:3] != key or builder.score_fingerprint(event[3]) != builder.score_fingerprint(score):
                     raise ValueError(f"Historical play event changed: {guid} ({song['dir']})")
 
@@ -253,14 +256,36 @@ def preserve_published_history(previous, current):
             song["bestPct"], song["bestGrade"] = best["pct"], best["grade"]
     current["songs"].sort(key=lambda song: (-song["plays"], song["song"].lower()))
     # Rankings and breakdown totals must use the same retained song counts.
-    packs = {}
-    for song in current["songs"]:
-        pack = packs.setdefault(song["pack"], {"pack": song["pack"], "plays": 0, "songs": 0})
-        pack["plays"] += song["plays"]
-        pack["songs"] += 1
-    current["packs"] = sorted(packs.values(), key=lambda pack: -pack["plays"])
+    current["packs"] = builder.aggregate_packs(current["songs"])
     current["artists"] = builder.aggregate_artists(current["songs"], current.get("theme", {}).get("artistAliases", {}))
     return report
+
+
+ALIAS_DIR = Path(__file__).resolve().parent / "song-aliases"
+
+
+def active_song_aliases(profile, profile_dir):
+    """Use a reviewed profile migration only after its archive arrives."""
+    path = ALIAS_DIR / (profile + ".json")
+    if not path.exists():
+        return {}
+    rules = read_json(path)
+    event = rules.get("activate_on_event", "")
+    folders = rules.get("folders")
+    if not isinstance(event, str) or not DIGEST.fullmatch(event) or not isinstance(folders, dict):
+        raise ValueError("Invalid song migration configuration")
+    for source, target in folders.items():
+        for directory in (source, target):
+            validate_song_dir(directory)
+            if directory.count("/") != 3 or not directory.endswith("/"):
+                raise ValueError("Song aliases require exact song directories")
+        if target in folders:
+            raise ValueError("A song alias cannot be a chain or cycle")
+    # The data checkout cannot supply a map. Every event, including the
+    # activation event, still goes through normal identity and XML validation.
+    if not (profile_dir / "events" / (event + ".xml")).is_file():
+        return {}
+    return folders
 
 
 def build(data_dir, profile, output, baseline=None, revision="local"):
@@ -278,6 +303,9 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
     if stats.find("RecentSongScores") is not None or stats.findtext("GeneralData/Guid") != profile:
         raise ValueError("Invalid profile snapshot")
     previous = read_json(Path(baseline)/"data.json", 64*1024*1024) if baseline else None
+    aliases = active_song_aliases(profile, pdir)
+    if aliases and previous:
+        previous["songs"] = builder.group_song_folders(previous["songs"], aliases)
     previous_songs = {s["dir"]: s for s in (previous or {}).get("songs", [])}
     metadata = {}
     for path in sorted((pdir / "songs").glob("*.json")):
@@ -301,6 +329,10 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
             charts[(c["stepstype"], c["diff"])] = {"meter": c["meter"], "radar": c.get("radar", {})}
         m["charts"] = charts
         metadata[m["dir"]] = m
+
+    # A previous song banner can still be present in the immutable data
+    # checkout when the baseline downloader skipped it under its original ID.
+    uploaded_art = {m.get("banner") for m in metadata.values() if m.get("banner")}
 
     def meta(d):
         m = metadata.get(d)
@@ -365,6 +397,8 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
         old_name = old.get("banner", "")
         historical = (Path(baseline)/old_name if baseline and
                       re.fullmatch(r"banners/[0-9a-f]+\.png", old_name) else None)
+        if aliases and old_name in uploaded_art and old.get("bannerSource") != "pack":
+            return copy_uploaded(old_name)
         # A pack can change its image, but cannot replace a known song image.
         pack_name = packs.get("/".join(d.split("/")[:2]) + "/")
         if pack_name and (old.get("bannerSource") == "pack" or not historical or not historical.is_file()):
@@ -412,9 +446,9 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
         if manifest.get("event_count", 0) > len(seen):
             raise ValueError("Export is missing play files")
         if previous:
-            verify_published_events(previous, event_scores)
+            verify_published_events(previous, event_scores, aliases)
         builder.main(save_dir=str(save), out_dir=str(output), meta_override=meta,
-                     banner_override=banner, sync=True)
+                     banner_override=banner, sync=True, song_aliases=aliases)
     current = read_json(output/"data.json", 64*1024*1024)
     retention = {"chart_counters": [], "score_records": 0}
     if pack_art_used:
@@ -424,6 +458,16 @@ def build(data_dir, profile, output, baseline=None, revision="local"):
     if previous:
         retention = preserve_published_history(previous, current)
         verify_history(previous, current)
+        if aliases:
+            # Retention may attach a published event ID to a profile-only
+            # score. Carry the original folder forward for the next check.
+            for song in current["songs"]:
+                for chart in song["charts"]:
+                    for score in chart["scores"]:
+                        event = event_scores.get(score.get("id"))
+                        if event and event[0] != song["dir"]:
+                            score["sourceDir"] = event[0]
+            verify_published_events(current, event_scores, aliases)
         print(f"Retained published history: {len(retention['chart_counters'])} chart counters, "
               f"{retention['score_records']} score records")
         for counter in retention["chart_counters"]:

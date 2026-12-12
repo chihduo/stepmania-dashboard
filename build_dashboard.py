@@ -546,7 +546,76 @@ def aggregate_artists(songs, aliases):
     return out
 
 
-def parse_stats(stats_path, meta, banner=lambda d: ""):
+def group_song_folders(songs, aliases):
+    """Group approved duplicate folders before applying per-play uploads or retention.
+
+    The input is a single snapshot. Counters from distinct folders add within
+    that snapshot. Combining two snapshots is still the retention layer's job.
+    """
+    grouped = {}
+    for song in sorted(songs, key=lambda s: s["dir"] in aliases):
+        source = song["dir"]
+        target = aliases.get(source, source)
+        if source != target:
+            song["dir"] = target
+            song["pack"] = song_parts(target)[0]
+            if song.get("bannerSource") == "pack":
+                song.pop("bannerSource")
+                song["banner"] = ""
+            for chart in song["charts"]:
+                for score in chart["scores"]:
+                    if score.get("id"):
+                        score["sourceDir"] = source
+        if target not in grouped:
+            grouped[target] = song
+            continue
+        if source == target:
+            raise ValueError(f"Duplicate song directory: {target}")
+        keep = grouped[target]
+        charts = {}
+        for chart in keep["charts"] + song["charts"]:
+            key = (chart["stepstype"], chart["diff"])
+            if key not in charts:
+                charts[key] = chart
+                continue
+            if key[1] == "Edit":
+                raise ValueError(f"Ambiguous Edit charts in folder merge: {target}")
+            c = charts[key]
+            c["plays"] += chart["plays"]
+            c["scores"].extend(chart["scores"])
+            c["scores"].sort(key=lambda score: score["dt"], reverse=True)
+            c["lastPlayed"] = max(c.get("lastPlayed") or "", chart.get("lastPlayed") or "")
+            if c.get("meter") is None:
+                c["meter"] = chart.get("meter")
+            if not c.get("radar"):
+                c["radar"] = chart.get("radar") or {}
+        keep["charts"] = list(charts.values())
+        keep["plays"] += song["plays"]
+        keep["last"] = max(keep.get("last") or "", song.get("last") or "")
+        diffs = collections.Counter(keep.get("diffs", {}))
+        diffs.update(song.get("diffs", {}))
+        keep["diffs"] = dict(diffs)
+        if song.get("bestPct") is not None and (
+                keep.get("bestPct") is None or song["bestPct"] > keep["bestPct"]):
+            keep["bestPct"], keep["bestGrade"] = song["bestPct"], song["bestGrade"]
+        if not keep.get("artist"):
+            keep["artist"] = song.get("artist", "")
+        if song.get("banner") and (not keep.get("banner") or keep.get("bannerSource") == "pack"):
+            keep["banner"] = song["banner"]
+            keep.pop("bannerSource", None)
+    return list(grouped.values())
+
+
+def aggregate_packs(songs):
+    totals = {}
+    for song in songs:
+        pack = totals.setdefault(song["pack"], {"pack": song["pack"], "plays": 0, "songs": 0})
+        pack["plays"] += song["plays"]
+        pack["songs"] += 1
+    return sorted(totals.values(), key=lambda pack: -pack["plays"])
+
+
+def parse_stats(stats_path, meta, banner=lambda d: "", song_aliases=None):
     root = load_xml(stats_path)
     gd = root.find("GeneralData")
 
@@ -602,8 +671,6 @@ def parse_stats(stats_path, meta, banner=lambda d: ""):
 
     # SongScores -> per song aggregate (and per-chart score detail for the modal)
     songs = []
-    pack_plays = collections.Counter()
-    pack_songs = collections.Counter()
     ss = root.find("SongScores")
     if ss is not None:
         for s in ss.findall("Song"):
@@ -668,15 +735,11 @@ def parse_stats(stats_path, meta, banner=lambda d: ""):
                 "diffs": diffs,
                 "charts": charts,
             })
-            pack_plays[pack] += plays
-            pack_songs[pack] += 1
 
+    if song_aliases:
+        songs = group_song_folders(songs, song_aliases)
+    packs = aggregate_packs(songs)
     songs.sort(key=lambda x: (-x["plays"], x["song"].lower()))
-    # Packs are computed from all songs above; the D/F filter for the ranking
-    # table now happens client-side so modal lookups by song dir still work.
-    packs = [{"pack": p, "plays": pack_plays[p], "songs": pack_songs[p]}
-             for p in pack_plays]
-    packs.sort(key=lambda x: -x["plays"])
     all_song_count = len(songs)
 
     return {
@@ -690,7 +753,7 @@ def parse_stats(stats_path, meta, banner=lambda d: ""):
 # --------------------------------------------------------------------------
 # 2) Upload/*.xml : per-play event log (exact timestamps)
 # --------------------------------------------------------------------------
-def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None):
+def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None, song_aliases=None):
     files = sorted(glob.glob(os.path.join(upload_dir, "*.xml")))
     daily = collections.Counter()
     monthly = collections.Counter()
@@ -730,7 +793,8 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None):
             continue
         for h in root.findall(".//HighScoreForASongAndSteps"):
             song_node = h.find("Song")
-            d = song_node.get("Dir", "") if song_node is not None else ""
+            original_dir = song_node.get("Dir", "") if song_node is not None else ""
+            d = song_aliases.get(original_dir, original_dir) if song_aliases else original_dir
             pack, name = song_parts(d)
             steps_node = h.find("Steps")
             diff = steps_node.get("Difficulty", "?") if steps_node is not None else "?"
@@ -782,7 +846,10 @@ def parse_uploads(upload_dir, meta, banner=lambda d: "", cfg=None):
                         m_miss[mo] += counts.get("Miss", 0)
                         m_taps[mo] += taps
             if d:
-                by_chart[(d, stepstype, diff)].append(score_dict(hs))
+                score = score_dict(hs)
+                if d != original_dir:
+                    score["sourceDir"] = original_dir
+                by_chart[(d, stepstype, diff)].append(score)
                 all_plays.append((t, d))
             m = meta(d)
             recent.append({
@@ -1162,7 +1229,7 @@ def select_stats_path(save_dir):
     return None
 
 
-def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, sync=False):
+def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, sync=False, song_aliases=None):
     global SAVE_DIR, OUT_DIR
     if save_dir is not None:
         SAVE_DIR = save_dir
@@ -1200,7 +1267,7 @@ def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, 
     banner = banner_override or make_banner_lookup(banners_dir, OUT_DIR, meta=meta)
 
     print(f"Parsing {stats_path} ...")
-    stats = parse_stats(stats_path, meta, banner)
+    stats = parse_stats(stats_path, meta, banner, song_aliases)
     print(f"  songs with plays: {stats['distinctSongs']}, packs: {len(stats['packs'])}")
 
     # Unify artist spellings on every song record (GFRIEND / G-Friend /
@@ -1233,7 +1300,7 @@ def main(save_dir=None, out_dir=None, meta_override=None, banner_override=None, 
           "firstPlay": "", "lastPlay": ""}
     if os.path.isdir(upload_dir):
         print(f"Parsing per-play uploads in {upload_dir} ...")
-        up = parse_uploads(upload_dir, meta, banner, cfg)
+        up = parse_uploads(upload_dir, meta, banner, cfg, song_aliases)
         print(f"  recorded plays: {up['recordedPlays']} "
               f"({up['firstPlay']} -> {up['lastPlay']})")
         # Stats.xml is flushed periodically / on exit, so a bundle exported

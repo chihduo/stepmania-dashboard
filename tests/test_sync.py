@@ -48,6 +48,81 @@ class SyncTests(unittest.TestCase):
         return path
     def build(self, name='site', baseline=None):
         return sync.build(self.data,GUID,self.root/name,baseline,'abc123')
+    def folder_rules(self, mapping, event="play-1"):
+        directory = self.root / "song-aliases"
+        directory.mkdir(exist_ok=True)
+        self.addCleanup(setattr, sync, "ALIAS_DIR", sync.ALIAS_DIR)
+        sync.ALIAS_DIR = directory
+        (directory / (GUID + ".json")).write_text(json.dumps({
+            "activate_on_event": hashlib.sha256(event.encode()).hexdigest(),
+            "folders": mapping,
+        }))
+
+    def test_merge_retains_original_event_and_retries(self):
+        keeper = "Songs/New/Example/"
+        self.folder_rules({SONG: keeper}, event="archive")
+        old_file = self.event("before-move")
+        log = ET.parse(old_file)
+        log.find(".//DateTime").text = "2026-11-12 14:00:00"
+        log.write(old_file)
+        original = old_file.read_bytes()
+        initial = self.build()
+        self.assertEqual(initial["songs"][0]["dir"], SONG)
+        # The local migration has combined the counters and preserved the log files.
+        tree = ET.parse(self.profile / "Stats.xml")
+        tree.find(".//Song").set("Dir", keeper)
+        tree.find(".//NumTimesPlayed").text = "3"
+        tree.write(self.profile / "Stats.xml")
+        imported = self.event("archive")
+        log = ET.parse(imported)
+        log.find(".//Song").set("Dir", keeper)
+        log.find(".//DateTime").text = "2021-08-20 11:00:00"
+        log.write(imported)
+        first = self.build("merged", self.root / "site")
+        again = self.build("repeated", self.root / "merged")
+        self.assertEqual(first["songs"], again["songs"])
+        self.assertEqual(first["recordedPlays"], 3)
+        self.assertEqual([(s["dir"], s["plays"]) for s in first["songs"]], [(keeper, 3)])
+        self.assertEqual(len(first["songs"][0]["charts"][0]["scores"]), 3)
+        self.assertEqual({r["dir"] for r in first["recent"]}, {keeper})
+        self.assertEqual(first["packs"], [{"pack": "New", "plays": 3, "songs": 1}])
+        self.assertEqual(old_file.read_bytes(), original)
+        # Renaming the actual log is still forbidden, even inside the alias pair.
+        log = ET.parse(old_file)
+        log.find(".//Song").set("Dir", keeper)
+        log.write(old_file)
+        with self.assertRaisesRegex(ValueError, "Historical play event changed"):
+            self.build("altered", self.root / "merged")
+
+    def test_active_folder_rules_sum_distinct_sources_once(self):
+        keeper = "Songs/New/Example/"
+        self.folder_rules({SONG: keeper})
+        tree = ET.parse(self.profile / "Stats.xml")
+        extra = copy.deepcopy(tree.find(".//Song"))
+        extra.set("Dir", keeper)
+        extra.find(".//NumTimesPlayed").text = "5"
+        extra.find(".//DateTime").text = "2026-11-12 10:30:00"
+        tree.find("SongScores").append(extra)
+        tree.write(self.profile / "Stats.xml")
+        second_event = self.event("keeper-event")
+        log = ET.parse(second_event)
+        log.find(".//Song").set("Dir", keeper)
+        log.find(".//DateTime").text = "2026-11-12 10:30:00"
+        log.write(second_event)
+        first = self.build()
+        repeated = self.build("retry", self.root / "site")
+        for result in (first, repeated):
+            self.assertEqual(result["distinctSongs"], 1)
+            self.assertEqual(result["distinctSongsMonthly"], [["2026-11", 1]])
+            self.assertEqual(result["songs"][0]["pw"]["7"], 2)
+            self.assertEqual(result["songs"][0]["plays"], 6)
+            self.assertEqual(len(result["songs"][0]["charts"][0]["scores"]), 2)
+
+    def test_folder_rule_chain_rejected(self):
+        self.folder_rules({SONG: "Songs/B/Example/", "Songs/B/Example/": SONG})
+        with self.assertRaisesRegex(ValueError, "chain or cycle"):
+            self.build()
+
     def test_import_retry_and_unicode(self):
         first = self.build()
         second = self.build('site2',self.root/'site')
