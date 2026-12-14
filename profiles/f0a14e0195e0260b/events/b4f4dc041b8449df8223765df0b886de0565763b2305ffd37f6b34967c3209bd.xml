@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/VIRTUAL FANTASY/STEREOTYPE/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier13</Grade>
+				<Score>76379083</Score>
+				<PercentDP>0.655300</PercentDP>
+				<SurviveSeconds>139.097412</SurviveSeconds>
+				<MaxCombo>79</MaxCombo>
+				<Modifiers>Overhead, Clap</Modifiers>
+				<DateTime>2026-12-14 19:42:32</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>6</Miss>
+					<W5>10</W5>
+					<W4>20</W4>
+					<W3>126</W3>
+					<W2>129</W2>
+					<W1>170</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>12</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>4898f908-ce5d-472d-a5b3-42da1e3d7989</StageGuid>
+				<Guid>15dc3f3f-09d6-4888-ac76-411fcbd910dd</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
