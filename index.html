@@ -561,7 +561,7 @@ function scrollToHash(){
 }
 window.addEventListener("hashchange", scrollToHash);
 
-// The monthly stacks and the all-time difficulty chart share a palette.
+// Base palette for the monthly stacks and the all-time difficulty chart.
 const DIFF_COLORS = {Beginner:"#7aa8ff", Easy:"#9be15d", Medium:"#ffe27a",
                      Hard:"#ffa45d", Challenge:"#ff7a7a", Edit:"#239864"};
 const DIFF_STACK_ORDER = ["Beginner","Edit","Easy","Medium","Hard","Challenge"];
@@ -630,6 +630,7 @@ function render(d){
   const distinctCol = cBar.distinctSongs || "#5c7593";
   const accCol      = cLine.accuracy     || "var(--accent2)";
   const w1Col       = cLine.w1           || "var(--warn)";
+  const monthlyColors = {...DIFF_COLORS, Edit:accCol};
   const monthsSlots = d.playsMonthly.map(([m])=>({label:m,short:m.slice(2)}));
   const asBar  = arr => arr.map(([m,v],i)=>({...monthsSlots[i], v:v}));
   const asLine = arr => arr.map(([m,v])=>v==null?null:{label:m,v});
@@ -637,7 +638,7 @@ function render(d){
   const byDiff = d.playsMonthlyByDifficulty || [];
   const playsBars = asBar(d.playsMonthly).map((row, i) => {
     const buckets = (byDiff[i] && byDiff[i][1]) || {};
-    return {...row, segments: DIFF_STACK_ORDER.map(name => ({name, color: DIFF_COLORS[name], v: buckets[name]||0}))};
+    return {...row, segments: DIFF_STACK_ORDER.map(name => ({name, color: monthlyColors[name], v: buckets[name]||0}))};
   });
   comboBarsLines($("#c-months"), [
     {name:"Plays",         color: playsCol,    data: playsBars},
@@ -648,7 +649,7 @@ function render(d){
   ], { every: Math.ceil(d.playsMonthly.length/12) });
 
   const playsSw = `<span class="sw multi" title="${DIFF_STACK_ORDER.join(" → ")}">`
-    + DIFF_STACK_ORDER.map(n => `<span style="background:${DIFF_COLORS[n]}" title="${n}"></span>`).join('')
+    + DIFF_STACK_ORDER.map(n => `<span style="background:${monthlyColors[n]}" title="${n}"></span>`).join('')
     + `</span>Plays`;
   const rest = [
     ['sw',     distinctCol, 'Distinct songs'],
