@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Kpop 2024/Tick-Tack/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>94025139</Score>
+				<PercentDP>0.876900</PercentDP>
+				<SurviveSeconds>133.900558</SurviveSeconds>
+				<MaxCombo>180</MaxCombo>
+				<Modifiers>Overhead, Clap</Modifiers>
+				<DateTime>2026-12-16 22:11:21</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>0</Miss>
+					<W5>1</W5>
+					<W4>1</W4>
+					<W3>25</W3>
+					<W2>92</W2>
+					<W1>243</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>39</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>c0b6a6e8-f5c0-4b93-a74d-1b00fc028092</StageGuid>
+				<Guid>bb78eee8-72a8-49b5-a91c-ede9284ed90c</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>

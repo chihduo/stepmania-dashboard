@@ -5,41 +5,41 @@
 		<IsMachine>0</IsMachine>
 		<Guid>f0a14e0195e0260b</Guid>
 		<TotalSessions>1905</TotalSessions>
-		<TotalSessionSeconds>6130507</TotalSessionSeconds>
-		<TotalGameplaySeconds>1176818</TotalGameplaySeconds>
-		<TotalCaloriesBurned>182048.359375</TotalCaloriesBurned>
-		<LastPlayedDate>2026-12-15</LastPlayedDate>
-		<TotalDancePoints>6710099</TotalDancePoints>
-		<TotalTapsAndHolds>2672829</TotalTapsAndHolds>
-		<TotalJumps>203960</TotalJumps>
-		<TotalHolds>216719</TotalHolds>
+		<TotalSessionSeconds>6131995</TotalSessionSeconds>
+		<TotalGameplaySeconds>1177864</TotalGameplaySeconds>
+		<TotalCaloriesBurned>182231.484375</TotalCaloriesBurned>
+		<LastPlayedDate>2026-12-16</LastPlayedDate>
+		<TotalDancePoints>6717788</TotalDancePoints>
+		<TotalTapsAndHolds>2675652</TotalTapsAndHolds>
+		<TotalJumps>204094</TotalJumps>
+		<TotalHolds>216888</TotalHolds>
 		<TotalRolls>1703</TotalRolls>
-		<TotalMines>4555</TotalMines>
+		<TotalMines>4566</TotalMines>
 		<TotalHands>80</TotalHands>
 		<TotalLifts>0</TotalLifts>
 		<NumSongsPlayedByStyle>
-			<Style Game='dance' Style='single'>10064</Style>
+			<Style Game='dance' Style='single'>10072</Style>
 			<Style Game='dance' Style='solo'>1</Style>
 			<Style Game='dance' Style='threepanel'>1</Style>
 			<Style Game='pump' Style='single'>1</Style>
 		</NumSongsPlayedByStyle>
 		<NumSongsPlayedByDifficulty>
 			<Easy>111</Easy>
-			<Medium>6947</Medium>
-			<Hard>2900</Hard>
+			<Medium>6948</Medium>
+			<Hard>2907</Hard>
 			<Challenge>79</Challenge>
 			<Edit>30</Edit>
 		</NumSongsPlayedByDifficulty>
-		<NumTotalSongsPlayed>10067</NumTotalSongsPlayed>
+		<NumTotalSongsPlayed>10075</NumTotalSongsPlayed>
 		<NumStagesPassedByGrade>
 			<Tier03>1208</Tier03>
-			<Tier04>4309</Tier04>
-			<Tier05>1677</Tier05>
-			<Tier06>437</Tier06>
+			<Tier04>4312</Tier04>
+			<Tier05>1680</Tier05>
+			<Tier06>438</Tier06>
 			<Tier07>311</Tier07>
 			<Tier08>129</Tier08>
 			<Tier09>84</Tier09>
-			<Tier10>45</Tier10>
+			<Tier10>46</Tier10>
 			<Tier11>25</Tier11>
 			<Tier12>6</Tier12>
 			<Tier13>7</Tier13>
@@ -148418,8 +148418,35 @@
 		<Song Dir='Songs/Kpop 2024/TMI/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-08-06</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>93901542</Score>
+						<PercentDP>0.858000</PercentDP>
+						<SurviveSeconds>126.615852</SurviveSeconds>
+						<MaxCombo>377</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-16 22:08:25</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>0</W4>
+							<W3>23</W3>
+							<W2>112</W2>
+							<W1>220</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>16</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 					<HighScore>
 						<Grade>Tier05</Grade>
 						<Score>92773962</Score>
@@ -148555,6 +148582,41 @@
 				</HighScoreList>
 			</Steps>
 		</Song>
+		<Song Dir='Songs/Kpop 2024/The Girls/'>
+			<Steps Difficulty='Hard' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>91799145</Score>
+						<PercentDP>0.853600</PercentDP>
+						<SurviveSeconds>139.530319</SurviveSeconds>
+						<MaxCombo>226</MaxCombo>
+						<Modifiers>Overhead, Clap</Modifiers>
+						<DateTime>2026-12-16 22:16:28</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>1</Miss>
+							<W5>1</W5>
+							<W4>2</W4>
+							<W3>30</W3>
+							<W2>137</W2>
+							<W1>302</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>3</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
 		<Song Dir='Songs/Kpop 2024/Thumbs Up/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
@@ -148589,12 +148651,45 @@
 					</HighScore>
 				</HighScoreList>
 			</Steps>
+			<Steps Difficulty='Hard' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
+					<HighScore>
+						<Grade>Tier04</Grade>
+						<Score>94573824</Score>
+						<PercentDP>0.896700</PercentDP>
+						<SurviveSeconds>129.585907</SurviveSeconds>
+						<MaxCombo>329</MaxCombo>
+						<Modifiers>Overhead, Clap</Modifiers>
+						<DateTime>2026-12-16 22:13:48</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>0</W4>
+							<W3>14</W3>
+							<W2>76</W2>
+							<W1>239</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>24</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
 		</Song>
 		<Song Dir='Songs/Kpop 2024/Tick-Tack/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>4</NumTimesPlayed>
-					<LastPlayed>2026-08-06</LastPlayed>
+					<NumTimesPlayed>5</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
 					<HighScore>
 						<Grade>Tier04</Grade>
 						<Score>94878226</Score>
@@ -148650,24 +148745,24 @@
 						</HoldNoteScores>
 					</HighScore>
 					<HighScore>
-						<Grade>Tier05</Grade>
-						<Score>93134946</Score>
-						<PercentDP>0.853700</PercentDP>
-						<SurviveSeconds>133.879150</SurviveSeconds>
-						<MaxCombo>228</MaxCombo>
-						<Modifiers>Overhead</Modifiers>
-						<DateTime>2026-08-06 20:51:43</DateTime>
+						<Grade>Tier04</Grade>
+						<Score>94025139</Score>
+						<PercentDP>0.876900</PercentDP>
+						<SurviveSeconds>133.900558</SurviveSeconds>
+						<MaxCombo>180</MaxCombo>
+						<Modifiers>Overhead, Clap</Modifiers>
+						<DateTime>2026-12-16 22:11:21</DateTime>
 						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
 						<TapNoteScores>
 							<HitMine>0</HitMine>
 							<AvoidMine>0</AvoidMine>
 							<CheckpointMiss>0</CheckpointMiss>
 							<Miss>0</Miss>
-							<W5>2</W5>
-							<W4>0</W4>
-							<W3>28</W3>
-							<W2>114</W2>
-							<W1>218</W1>
+							<W5>1</W5>
+							<W4>1</W4>
+							<W3>25</W3>
+							<W2>92</W2>
+							<W1>243</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -148682,8 +148777,8 @@
 		<Song Dir='Songs/Kpop 2024/Toki Yo Tomare/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-08-06</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
 					<HighScore>
 						<Grade>Tier07</Grade>
 						<Score>83694418</Score>
@@ -148711,14 +148806,41 @@
 							<MissedHold>0</MissedHold>
 						</HoldNoteScores>
 					</HighScore>
+					<HighScore>
+						<Grade>Tier10</Grade>
+						<Score>82294474</Score>
+						<PercentDP>0.759000</PercentDP>
+						<SurviveSeconds>119.697975</SurviveSeconds>
+						<MaxCombo>140</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-16 22:05:59</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>1</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>4</Miss>
+							<W5>7</W5>
+							<W4>12</W4>
+							<W3>61</W3>
+							<W2>96</W2>
+							<W1>172</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>1</LetGo>
+							<Held>51</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
 				</HighScoreList>
 			</Steps>
 		</Song>
 		<Song Dir='Songs/Kpop 2024/Topping/'>
 			<Steps Difficulty='Hard' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>1</NumTimesPlayed>
-					<LastPlayed>2026-07-17</LastPlayed>
+					<NumTimesPlayed>2</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>95560701</Score>
@@ -148738,6 +148860,33 @@
 							<W3>12</W3>
 							<W2>116</W2>
 							<W1>227</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>21</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier06</Grade>
+						<Score>92491107</Score>
+						<PercentDP>0.871400</PercentDP>
+						<SurviveSeconds>122.496399</SurviveSeconds>
+						<MaxCombo>110</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-16 22:03:43</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>2</Miss>
+							<W5>3</W5>
+							<W4>1</W4>
+							<W3>19</W3>
+							<W2>89</W2>
+							<W1>241</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -148879,11 +149028,46 @@
 				</HighScoreList>
 			</Steps>
 		</Song>
+		<Song Dir='Songs/Kpop 2024/Woowa/'>
+			<Steps Difficulty='Hard' StepsType='dance-single'>
+				<HighScoreList>
+					<NumTimesPlayed>1</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>93404538</Score>
+						<PercentDP>0.863600</PercentDP>
+						<SurviveSeconds>137.862228</SurviveSeconds>
+						<MaxCombo>115</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-16 21:57:27</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>2</W5>
+							<W4>2</W4>
+							<W3>23</W3>
+							<W2>88</W2>
+							<W1>227</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>15</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+				</HighScoreList>
+			</Steps>
+		</Song>
 		<Song Dir='Songs/Kpop 2024/Wrap Me In Plastic/'>
 			<Steps Difficulty='Medium' StepsType='dance-single'>
 				<HighScoreList>
-					<NumTimesPlayed>2</NumTimesPlayed>
-					<LastPlayed>2026-02-20</LastPlayed>
+					<NumTimesPlayed>3</NumTimesPlayed>
+					<LastPlayed>2026-12-16</LastPlayed>
 					<HighScore>
 						<Grade>Tier03</Grade>
 						<Score>95074824</Score>
@@ -148903,6 +149087,33 @@
 							<W3>16</W3>
 							<W2>76</W2>
 							<W1>184</W1>
+							<CheckpointHit>0</CheckpointHit>
+						</TapNoteScores>
+						<HoldNoteScores>
+							<LetGo>0</LetGo>
+							<Held>0</Held>
+							<MissedHold>0</MissedHold>
+						</HoldNoteScores>
+					</HighScore>
+					<HighScore>
+						<Grade>Tier05</Grade>
+						<Score>90315229</Score>
+						<PercentDP>0.817600</PercentDP>
+						<SurviveSeconds>141.661942</SurviveSeconds>
+						<MaxCombo>231</MaxCombo>
+						<Modifiers>Overhead</Modifiers>
+						<DateTime>2026-12-16 21:54:28</DateTime>
+						<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+						<TapNoteScores>
+							<HitMine>0</HitMine>
+							<AvoidMine>0</AvoidMine>
+							<CheckpointMiss>0</CheckpointMiss>
+							<Miss>0</Miss>
+							<W5>0</W5>
+							<W4>1</W4>
+							<W3>30</W3>
+							<W2>88</W2>
+							<W1>157</W1>
 							<CheckpointHit>0</CheckpointHit>
 						</TapNoteScores>
 						<HoldNoteScores>
@@ -224208,5 +224419,6 @@
 		<CaloriesBurned Date='2026-12-13'>299.949280</CaloriesBurned>
 		<CaloriesBurned Date='2026-12-14'>429.997742</CaloriesBurned>
 		<CaloriesBurned Date='2026-12-15'>270.564667</CaloriesBurned>
+		<CaloriesBurned Date='2026-12-16'>183.129272</CaloriesBurned>
 	</CalorieData>
 </Stats>
