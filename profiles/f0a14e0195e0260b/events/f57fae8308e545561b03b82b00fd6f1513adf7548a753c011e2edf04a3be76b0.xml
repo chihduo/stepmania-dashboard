@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/DDR Ram/Do The Dance V2/'/>
+			<Steps Difficulty='Hard' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier10</Grade>
+				<Score>81324564</Score>
+				<PercentDP>0.748300</PercentDP>
+				<SurviveSeconds>116.228020</SurviveSeconds>
+				<MaxCombo>80</MaxCombo>
+				<Modifiers>Overhead, Clap</Modifiers>
+				<DateTime>2026-12-18 20:33:08</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>2</Miss>
+					<W5>7</W5>
+					<W4>15</W4>
+					<W3>41</W3>
+					<W2>80</W2>
+					<W1>132</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>33</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>82002253-62bf-47ec-a65c-eaebb8f3f517</StageGuid>
+				<Guid>8dabdd3b-33ce-41e0-af3a-a18cf143e39b</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
