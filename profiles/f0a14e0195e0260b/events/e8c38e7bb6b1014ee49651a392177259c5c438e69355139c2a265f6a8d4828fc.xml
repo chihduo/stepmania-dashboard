@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Kpop 2016/Shampoo/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier04</Grade>
+				<Score>189215573</Score>
+				<PercentDP>0.894100</PercentDP>
+				<SurviveSeconds>219.087250</SurviveSeconds>
+				<MaxCombo>363</MaxCombo>
+				<Modifiers>Overhead</Modifiers>
+				<DateTime>2026-12-20 21:46:01</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>1</Miss>
+					<W5>1</W5>
+					<W4>0</W4>
+					<W3>24</W3>
+					<W2>99</W2>
+					<W1>331</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>0</LetGo>
+					<Held>26</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>283cf1e1-fc4f-4235-a5da-11edd44975a9</StageGuid>
+				<Guid>949b68a2-fc8a-4ff5-a573-7816f3bf8727</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
