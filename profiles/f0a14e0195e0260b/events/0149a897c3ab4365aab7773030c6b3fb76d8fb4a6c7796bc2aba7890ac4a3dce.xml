@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Beatvolt PIU/BOP BOP! [Full Song]/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier09</Grade>
+				<Score>159028968</Score>
+				<PercentDP>0.745300</PercentDP>
+				<SurviveSeconds>227.140091</SurviveSeconds>
+				<MaxCombo>285</MaxCombo>
+				<Modifiers>Overhead</Modifiers>
+				<DateTime>2026-12-21 22:01:36</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>2</Miss>
+					<W5>3</W5>
+					<W4>20</W4>
+					<W3>114</W3>
+					<W2>163</W2>
+					<W1>268</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>1</LetGo>
+					<Held>43</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>6b6db71f-7201-4e19-a1d2-eeae6cdadf1e</StageGuid>
+				<Guid>79fc19fd-cac3-4d82-aa12-67a2a4740e9c</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
