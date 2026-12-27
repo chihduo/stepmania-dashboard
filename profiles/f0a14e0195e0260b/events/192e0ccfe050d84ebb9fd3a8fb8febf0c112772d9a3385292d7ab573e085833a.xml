@@ -1,0 +1,38 @@
+
+<Stats>
+	<RecentSongScores>
+		<HighScoreForASongAndSteps>
+			<Song Dir='Songs/Alice complete step/BRAVE PHOENIX/'/>
+			<Steps Difficulty='Medium' StepsType='dance-single'/>
+			<HighScore>
+				<Grade>Tier06</Grade>
+				<Score>272404943</Score>
+				<PercentDP>0.833900</PercentDP>
+				<SurviveSeconds>332.285126</SurviveSeconds>
+				<MaxCombo>256</MaxCombo>
+				<Modifiers>Overhead</Modifiers>
+				<DateTime>2026-12-27 18:33:51</DateTime>
+				<PlayerGuid>f0a14e0195e0260b</PlayerGuid>
+				<TapNoteScores>
+					<HitMine>0</HitMine>
+					<AvoidMine>0</AvoidMine>
+					<CheckpointMiss>0</CheckpointMiss>
+					<Miss>4</Miss>
+					<W5>2</W5>
+					<W4>8</W4>
+					<W3>100</W3>
+					<W2>272</W2>
+					<W1>557</W1>
+					<CheckpointHit>0</CheckpointHit>
+				</TapNoteScores>
+				<HoldNoteScores>
+					<LetGo>2</LetGo>
+					<Held>99</Held>
+					<MissedHold>0</MissedHold>
+				</HoldNoteScores>
+				<StageGuid>c558de28-c255-4b98-adee-0f755c4539a8</StageGuid>
+				<Guid>8ae4fac6-63e5-4d32-ae9d-e5f6451109c8</Guid>
+			</HighScore>
+		</HighScoreForASongAndSteps>
+	</RecentSongScores>
+</Stats>
