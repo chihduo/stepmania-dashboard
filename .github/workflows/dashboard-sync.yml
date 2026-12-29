@@ -25,8 +25,12 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      # A manually rerun job must not select a previous attempt's package.
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     steps:
@@ -77,8 +81,18 @@ jobs:
           touch public/.nojekyll
           cmp legacy-site/data.json public/data.json
       - uses: actions/upload-pages-artifact@v4
+        id: upload
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: public
+      - name: Wait for the uploaded Pages artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: python ci/wait_for_pages_artifact.py
       - name: Deploy validated site
         id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}

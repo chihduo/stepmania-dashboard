@@ -59,6 +59,22 @@ Existing GUIDs are preserved, and identical score values with different GUIDs co
 as separate plays. Indistinguishable legacy records without any ID are treated as
 one event.
 
+## Pages deployment and recovery
+
+After the build passes validation, the workflow uploads a Pages artifact
+named for the current attempt. It checks the current run for the exact upload
+ID, name and nonzero size before starting one deployment. If GitHub is slow
+to list the artifact, the workflow checks up to five times with waits of
+2, 2, 4, 8 and 16 seconds. Expired, mismatched or ambiguous artifacts stop
+the job. The check uses the workflow token with read access to Actions.
+
+If deployment fails after the data upload succeeded, open **Actions → Publish
+uploaded StepMania statistics → Run workflow** on `main`. Choose `rebuild`
+and enter the profile GUID from the live `sync-status.json`. This uses the
+latest accepted `dashboard-data` revision and repeats the history checks.
+You can confirm publication by checking `data_revision` and `recorded_plays`
+in the live `sync-status.json`. No second upload from the game is needed.
+
 ## History preservation
 
 Every rebuild reads the current live `data.json` and checks profile identity,
